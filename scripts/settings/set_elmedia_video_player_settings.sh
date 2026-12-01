@@ -20,9 +20,28 @@ function set_elmedia_video_player_settings() {
   report_adjust_setting "Toggle play/pause on single click"
   defaults write ${domain} SingleClickAction -integer 1 ; success_or_not
 
-	set_elmedia_video_player_hotkeys
+  local screenshot_plist_path
+  screenshot_plist_path="$(sandboxed_plist_path_from_domain "$domain")"
 
-	report_end_phase_standard
+  create_directory_for_Elmedia_screen_captures
+  create_empty_plist_if_missing "$screenshot_plist_path"
+
+  report_adjust_setting "Save screen captures to ${DIRECTORY_FOR_ELMEDIA_SCREEN_CAPTURES}"
+  defaults write "$screenshot_plist_path" ScreenshotPath -string "$DIRECTORY_FOR_ELMEDIA_SCREEN_CAPTURES"
+
+  set_elmedia_video_player_hotkeys
+
+  report_end_phase_standard
+}
+
+
+function create_directory_for_Elmedia_screen_captures() {
+  report_start_phase_standard
+
+  report_action_taken_to_log "Create directory for Elmedia Player screen captures: “${DIRECTORY_FOR_ELMEDIA_SCREEN_CAPTURES}”"
+  mkdir -p -m 700 "$DIRECTORY_FOR_ELMEDIA_SCREEN_CAPTURES"
+
+  report_end_phase_standard
 }
 
 

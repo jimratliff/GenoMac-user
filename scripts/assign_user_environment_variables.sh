@@ -159,6 +159,9 @@ DIRECTORY_OF_ALIASES_FOR_DOCK="$HOME/Documents/Aliases_for_Dock"
 # Directory to be destination for Downie downloads
 DIRECTORY_FOR_DOWNIE_DOWNLOADS="$HOME/Documents/Downie_downloads"
 
+# Directory to be destination for Elmedia Player screen captures
+DIRECTORY_FOR_ELMEDIA_SCREEN_CAPTURES="$HOME/Documents/Elmedia_Player_screen_captures"
+
 # Obsidian-vault(s) directory
 USER_LOCAL_OBSIDIAN_VAULTS_DIRECTORY="$HOME/Documents/Obsidian_vaults"
 
