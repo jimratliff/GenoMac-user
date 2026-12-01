@@ -164,11 +164,19 @@ function hiarcs_chess_explorer_pro_utility_report_current_square_colors_for_defa
   #         defaults write "$domain" Board.darkColor -data "4056617269616e74280000004301c3bfc3bf7542c28e775656000029"
   #     
   report_start_phase_standard
-  local light_hex
-  local dark_hex
-  
-  defaults export com.hiarcs.ChessExplorerPro - |
-    python3 -c '
+
+  local preferences_export
+  preferences_export=$(defaults export com.hiarcs.ChessExplorerPro -)
+
+  # On macOS, a missing domain exports successfully as an empty plist dictionary.
+  local empty_plist_pattern='<plist version="1[.]0">[[:space:]]*(<dict[[:space:]]*/>|<dict>[[:space:]]*</dict>)[[:space:]]*</plist>[[:space:]]*$'
+  if [[ $preferences_export =~ '^[[:space:]]*$' || $preferences_export =~ $empty_plist_pattern ]]; then
+    report_warning "No HIARCS Chess Explorer Pro preferences found for this user."
+    report_end_phase_standard
+    return 0
+  fi
+
+  python3 -c '
 import plistlib
 import sys
 
@@ -186,7 +194,7 @@ for label, key in (
         )
 
     print(f"{label}: -data \"{value.hex()}\"")
-'
+' <<< "$preferences_export"
 
   report_end_phase_standard
   
