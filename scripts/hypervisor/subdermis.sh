@@ -57,17 +57,17 @@ function subdermis() {
   output_hypervisor_welcome_banner "$GENOMAC_SCOPE_USER"      # GenoMac-shared/scripts/helpers-hypervisor.sh
   set_genomac_user_state "$SESH_SESSION_HAS_STARTED"
 
-  conditionally_ask_and_set_verbosity_preference              # scripts/settings/interactive_ask_initial_questions.sh
-  keep_sudo_alive                                             # GenoMac-shared/scripts/helpers-mac-and-terminal-environment.sh
-  interactive_ensure_terminal_has_fda                         # GenoMac-shared/scripts/helpers-mac-and-terminal-environment.sh
+  conditionally_ask_and_set_verbosity_preference       # scripts/settings/interactive_ask_initial_questions.sh
+  keep_sudo_alive                                      # GenoMac-shared/scripts/helpers-mac-and-terminal-environment.sh
+  interactive_ensure_terminal_has_fda                  # GenoMac-shared/scripts/helpers-mac-and-terminal-environment.sh
 
-  conditionally_process_user_attribute_states                 # scripts/settings/process_user_attributes.sh.
+  conditionally_process_user_attribute_states          # scripts/settings/process_user_attributes.sh.
 
   ############### BEGIN BAREBONES CONFIGURATION ###############
-  conditionally_perform_barebones_user_level_settings         # scripts/settings/set_barebones_settings.sh
-  conditionally_interactive_configure_touch_ID                # scripts/settings/interactive_configure_touch_id.sh
+  conditionally_perform_barebones_user_level_settings  # scripts/settings/set_barebones_settings.sh
+  conditionally_interactive_configure_touch_ID         # scripts/settings/interactive_configure_touch_id.sh
 
-  conditionally_basically_configure_1Password                 # scripts/settings/interactive_configure_1password.sh
+  conditionally_basically_configure_1Password          # scripts/settings/interactive_configure_1password.sh
 
   ############### BELOW THIS POINT: 1Password credentials are available ###############
 
@@ -76,17 +76,17 @@ function subdermis() {
   #
   # 2026_10_13_0910 Now I have Proton Drive 3.1.0, which has shown promise, but still installing Proton Drive ASAP
   # after configuring Dropbox
-  # conditionally_configure_Proton_Drive                        # scripts/settings/interactive_configure_proton_drive.sh
+  # conditionally_configure_Proton_Drive                # scripts/settings/interactive_configure_proton_drive.sh
 
-  conditionally_set_single_space_wallpaper                    # scripts/settings/set_wallpapers.sh
+  conditionally_set_single_space_wallpaper              # scripts/settings/set_wallpapers.sh
 
   # Execute barebones bootstrap steps
-  conditionally_perform_initial_bootstrap_operations          # scripts/settings/perform_initial_bootstrap_operations.sh
-  conditionally_perform_basic_third_party_app_settings        # scripts/settings/perform_basic_third_party_app_settings.sh
-  conditionally_interactive_configure_screensaver             # scripts/settings/interactive_configure_screensaver.sh
+  conditionally_perform_initial_bootstrap_operations    # scripts/settings/perform_initial_bootstrap_operations.sh
+  conditionally_perform_basic_third_party_app_settings  # scripts/settings/perform_basic_third_party_app_settings.sh
+  conditionally_interactive_configure_screensaver       # scripts/settings/interactive_configure_screensaver.sh
 
   if test_genomac_user_state "$SESH_USER_WANTS_ONLY_BAREBONES_CONFIG"; then
-    set_screen_capture_destination_for_barebones_user         # scripts/settings/set_screen_capture_settings.sh
+    set_screen_capture_destination_for_barebones_user   # scripts/settings/set_screen_capture_settings.sh
     conditionally_bootstrap_finder_sidebar_favorites_for_barebones_user # scripts/settings/set_finder_sidebar_favorites.sh
 
     report "User wants only barebones configuration, so I’m ending here."
@@ -97,20 +97,20 @@ function subdermis() {
 
   ############### END BAREBONES CONFIGURATION ###############
 
-  conditionally_further_configure_1Password                   # scripts/settings/interactive_configure_1password.sh
+  conditionally_further_configure_1Password             # scripts/settings/interactive_configure_1password.sh
 
-  conditionally_set_git_config_user                           # scripts/settings/interactive_set_git_config_user.sh
-  conditionally_stow_dotfiles                                 # scripts/settings/perform_stow_dotfiles.sh
+  conditionally_set_git_config_user                     # scripts/settings/interactive_set_git_config_user.sh
+  conditionally_stow_dotfiles                           # scripts/settings/perform_stow_dotfiles.sh
 
   # Configuring Waterfox (the default browser) and its extensions (e.g., 1Password) now to make Dropbox easier to sign into via passkey
   conditionally_implement_waterfox_settings_and_install_extensions # scripts/settings/set_waterfox_settings.sh
-  interactive_set_preferences_for_waterfox_extensions         # scripts/settings/interactive_set_waterfox_extension_preferences.sh
+  interactive_set_preferences_for_waterfox_extensions   # scripts/settings/interactive_set_waterfox_extension_preferences.sh
 
-  conditionally_configure_Dropbox                             # scripts/settings/interactive_configure_dropbox.sh
+  conditionally_configure_Dropbox                       # scripts/settings/interactive_configure_dropbox.sh
 
   # Configuration of Proton Drive comes after configuring Dropbox because there *may* be user-specific instructions
   # stored in the user’s Dropbox
-  conditionally_configure_Proton_Drive                        # scripts/settings/interactive_configure_proton_drive.sh
+  conditionally_configure_Proton_Drive                  # scripts/settings/interactive_configure_proton_drive.sh
 
   # Configuration of Internet Accounts and Mail.app relies on Dropbox only because there *may* be user-specific
   # instructions stored in the user’s Dropbox
@@ -127,13 +127,13 @@ function subdermis() {
 
   # If user has 'genomac-developer' attribute, create additional local clones of GenoMac-system, GenoMac-user,
   # GenoMac-shared, and GenoMac-private at ~/Repositories/Project_GenoMac
-  conditionally_clone_GenoMac_repos_for_development           # scripts/installations/make_development_clones.sh
+  conditionally_clone_GenoMac_repos_for_development     # scripts/installations/make_development_clones.sh
 
-  conditionally_interactive_configure_Notion                  # scripts/settings/interactive_configure_notion.sh
+  conditionally_interactive_configure_Notion            # scripts/settings/interactive_configure_notion.sh
 
-  conditionally_interactive_configure_Obsidian                # scripts/settings/interactive_configure_obsidian.sh
+  conditionally_interactive_configure_Obsidian          # scripts/settings/interactive_configure_obsidian.sh
 
-  conditionally_configure_microsoft_word                      # scripts/settings/set_microsoft_word_settings.sh
+  conditionally_configure_microsoft_word                # scripts/settings/set_microsoft_word_settings.sh
 
   ############### (Further) configure apps that rely upon Dropbox having synced ###############
 
@@ -142,43 +142,43 @@ function subdermis() {
     # Set screenshot destination folder to location within user’s subdirectory in Dropbox
     # TODO: This and other directory-creation functions should run only once per session, not every time the
     #       Hypervisor is restarted!
-    set_screen_capture_destination_for_Dropbox_user           # scripts/settings/set_screen_capture_settings.sh
+    set_screen_capture_destination_for_Dropbox_user     # scripts/settings/set_screen_capture_settings.sh
 
     # BetterTouchTool relies on Dropbox because that’s where its license file is stored
-    conditionally_configure_bettertouchtool                   # scripts/settings/set_bettertouchtool_settings.sh
+    conditionally_configure_bettertouchtool             # scripts/settings/set_bettertouchtool_settings.sh
 
     # Keyboard Maestro relies on Dropbox because that’s where its synced preferences are stored
-    conditionally_configure_keyboard_maestro                  # scripts/settings/interactive_configure_keyboard_maestro.sh
+    conditionally_configure_keyboard_maestro            # scripts/settings/interactive_configure_keyboard_maestro.sh
 
     # Alfred must be configured *after* Keyboard Maestro, because activating the Powerpack uses a custom Keyboard Maestro macro
-    conditionally_interactive_configure_alfred                # scripts/settings/interactive_configure_alfred.sh
+    conditionally_interactive_configure_alfred          # scripts/settings/interactive_configure_alfred.sh
 
     # Downie must be configured *after* Keyboard Maestro, because activating the license uses a custom Keyboard Maestro macro
-    conditionally_interactive_configure_Downie                # scripts/settings/interactive_configure_downie.sh
+    conditionally_interactive_configure_Downie          # scripts/settings/interactive_configure_downie.sh
 
     # Installation of Witch preference pane relies on Dropbox as the source of the binary.
     # Installed for each user separately because Witch pref pane won’t launch automatically at login
     # when installed systemwide.
-    conditionally_install_witch_prefpane_for_user             # scripts/installations/install_witch_prefpane.sh
+    conditionally_install_witch_prefpane_for_user       # scripts/installations/install_witch_prefpane.sh
 
     # Installation of Witch license files relies on Dropbox because that’s where its license files are stored
-    conditionally_install_Witch_license_files                 # scripts/settings/set_witch_settings.sh
-    conditionally_interactive_enable_Witch                    # scripts/settings/set_witch_settings.sh
+    conditionally_install_Witch_license_files           # scripts/settings/set_witch_settings.sh
+    conditionally_interactive_enable_Witch              # scripts/settings/set_witch_settings.sh
 
     # HIARCS Chess Explorer Pro must be configured *after* Keyboard Maestro, because activating HIARCS’s license uses a
     # custom Keyboard Maestro macro
-    conditionally_configure_hiarcs_ce_pro                     # scripts/settings/set_hiarcs_cd_pro_settings.sh
+    conditionally_configure_hiarcs_ce_pro               # scripts/settings/set_hiarcs_cd_pro_settings.sh
 
     # Deploy wallpapers to each Space
     # Located here because these wallpapers are typically stored in Dropbox
-    conditionally_set_wallpapers_for_all_spaces               # scripts/settings/set_wallpapers.sh
+    conditionally_set_wallpapers_for_all_spaces         # scripts/settings/set_wallpapers.sh
 
     # Configure SpaceJump to show name of each Mission Control Space
     # Located here because wallpaper collection stored in Dropbox is the source of Space names.
-    conditionally_configure_spacejump                         # scripts/settings/set_spacejump_settings.sh
+    conditionally_configure_spacejump                   # scripts/settings/set_spacejump_settings.sh
 
     # Importing bookmarks into browsers relies on bookmark files in Dropbox
-    # conditionally_install_bookmarks_into_browsers              # scripts/installations/install_bookmarks_into_browsers.sh
+    # conditionally_install_bookmarks_into_browsers     # scripts/installations/install_bookmarks_into_browsers.sh
 
     conditionally_install_reference_copy_bookmarkbar_bookmarks # scripts/settings/set_bookmarkbar_settings.sh
 
