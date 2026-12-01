@@ -2,11 +2,11 @@
 
 function conditionally_interactive_configure_alfred() {
   report_start_phase_standard
-  
+
   run_if_user_has_not_done "$PERM_ALFRED_HAS_BEEN_CONFIGURED" \
     interactive_configure_alfred \
     "Skipping configuring Alfred, because it’s already been configured"
-  
+
   report_end_phase_standard
 }
 
@@ -20,7 +20,7 @@ function interactive_configure_alfred() {
   # Because semi-automated activation of the Powerpack requires a custom Keyboard Maestro macro,
   # this bootstrapping step must wait until Keyboard Maestro is configured for the user. (This ordering
   # requiring must be enforced by the design of the Hypervisor.)
-  
+
   report_start_phase_standard
 
   report "Time to configure Alfred! I’ll launch it, and open a window with instructions for next steps"
@@ -43,11 +43,11 @@ function interactive_configure_alfred() {
 	--open "$container_directory" \
     "$BUNDLE_ID_ALFRED" \
     "Follow the instructions in the Quick Look window to configure Alfred"
-  
+
   report_end_phase_standard
 }
 
-function enable_alfred_preferences_syncing() {
+function DEPRECATED_enable_alfred_preferences_syncing() {
   # Status as of 1/16/2026: DEPRECATED
   # Even when the `syncfolder` defaults write key is successfully set to $Alfred_directory_in_Dropbox,
   #   Alfred doesn’t successfully pull workflows from it.
@@ -60,9 +60,9 @@ function enable_alfred_preferences_syncing() {
 
   # Hint: GENOMAC_USER_SHARED_PREFERENCES_DIRECTORY="${LOCAL_DROPBOX_DIRECTORY}/Preferences_common"
   local Alfred_directory_in_Dropbox="$GENOMAC_USER_SHARED_PREFERENCES_DIRECTORY/Alfred_preferences/Alfred_5_preferences"
-  
+
   report_adjust_setting "Set: Path to Alfred preferences directory in Dropbox"
   defaults write $DEFAULTS_DOMAINS_ALFRED syncfolder -string "$Alfred_directory_in_Dropbox" ; success_or_not
-  
+
   report_end_phase_standard
 }
