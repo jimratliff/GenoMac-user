@@ -54,10 +54,8 @@ typeset -g -A GENOMAC_LOGIN_APPS=(
   [alan]="bundle:${BUNDLE_ID_ALAN_APP}"
 )
 
-# I’m leaving the following commented out because they appear to auto-launch without this intervention.
-# If that turns out not to be true for any, just uncomment the line corresponding to that app.
-# Uncomment to enable:
-# GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
+# As of Alfred 6, it appears that auto-launch is not automatically enabled.
+GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
 
 GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
 

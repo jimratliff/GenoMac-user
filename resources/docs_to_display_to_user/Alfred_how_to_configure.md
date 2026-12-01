@@ -6,7 +6,7 @@
 
 ## Launch Alfred
 - Make Alfred the active app. (The Hypervisor should have launched Alfred for you already.)
-- You will see a “Welcome to Alfred 5” dialog box
+- You will see a “Welcome to Alfred 6” dialog box
   - “There are just a few things we need to do before we get started”
     - “Configure your Powerpack”
       - “You will be able to optionally enter your Powerpack details for uninterrupted Alfred productivity.”
@@ -20,7 +20,7 @@
   - ❑ Click “Begin Setup…”
 
 ## Activate Alfred Powerpack
-- The window changes to “Activate Alfred Powerpack: Enter your Alfred 5 Powerpack License, or skip to use Alfred’s core features.”
+- The window changes to “Activate Alfred Powerpack: Enter your Alfred 6 Powerpack License, or skip to use Alfred’s core features.”
   - “If you have a Mega Supporter License, or purchased since 1st Jan 2022, select ‘Buy or Upgrade Powerpack’ to obtain your free upgrade.’”
 - You can activate Alfred’s Powerpack by using an already-synced custom macro!
 - When you reach this “Activate Alfred Powerpack” window, the focus is already in the text box into which to paste the License.
@@ -50,7 +50,7 @@
     - “Accessibility”
       - “Alfred requires accessibility access on your Mac if you’d like to use snippet expansion, or to simulate key events (from workflows, file selection, clipboard integration and system commands).
       - ❑ Click on “Request macOS Accessibility access” and follow instructions.
-        - Dialog box: “‘Alfred 5.app’ would like to control this computer using accessibility features.”
+        - Dialog box: “‘Alfred 6.app’ would like to control this computer using accessibility features.”
           - “Grant access to this application in Privacy & Security settings, located in System Settings.”
           - ❑ Click on “Open System Settings”
           - ❑ Enable Alfred in the list
@@ -58,7 +58,7 @@
       - “Allowing Full Disk Access gives Alfred access to the user-level files on your Disk. This is essential if you’d like Alfred to be able to search for your browser bookmarks and other files in your home Library folder.”
       - ❑ Click on “Open macOS Full Disk Access perferences” and follow instructions.
       - **NOTE:** Although System Settings » Full Disk Access window did open, Alfred was *not* listed by default.
-      - ❑ **Manually** add Alfred 5 to the list of Full Disk Access apps.
+      - ❑ **Manually** add Alfred 6 to the list of Full Disk Access apps.
     - “Contacts”
       - ❌ Click on “Request macOS Contacts access” and follow instructions.
         - “Needed to search and display contacts in Alfred’s contact viewer”
