@@ -98,7 +98,7 @@ function set_apps_to_launch_at_login() {
 
   : "${GENOMAC_LOGIN_APPS:?GENOMAC_LOGIN_APPS must be set (assoc array)}"
 
-  local name spec kind value label tmp_plist plist_path
+  local name spec kind value label tmp_plist plist_path launch_target
 
   for name spec in ${(kv)GENOMAC_LOGIN_APPS}; do
     kind="${spec%%:*}"
@@ -119,12 +119,16 @@ function set_apps_to_launch_at_login() {
       write_loginagent_plist_to_tmp "$value" "$label" "$tmp_plist"
     fi
 
+    launch_target="$name ($kind: $value)"
     if install_loginagent_file_if_changed "$tmp_plist" "$plist_path"; then
-      :  # changed/added; do nothing (next login will load it)
-      report_action_taken "Installed launch agent $label"
-    else
-      report_action_taken "Retained without change launch agent $label"
+      report_action_taken "Installed login LaunchAgent for $launch_target at «$plist_path»"
+    elif [[ $? -eq 1 ]]; then
+      report_action_taken "Retained unchanged login LaunchAgent for $launch_target at «$plist_path»"
       rm -f "$tmp_plist" 2>/dev/null || true
+    else
+      report_fail "Could not install login LaunchAgent for $launch_target at «$plist_path»"
+      rm -f "$tmp_plist" 2>/dev/null || true
+      return 1
     fi
   done
 
@@ -193,19 +197,18 @@ function write_loginagent_plist_to_tmp() {
 EOF
 }
 
-# Returns success (0) if the destination was updated/replaced; returns 1 if unchanged.
+# Returns 0 if installed, 1 if unchanged, and 2 if installation failed.
 function install_loginagent_file_if_changed() {
   local tmp_plist="$1"
   local dst_plist="$2"
 
-  mkdir -p "$(dirname "$dst_plist")"
+  mkdir -p "${dst_plist:h}" || return 2
 
   if [[ -f "$dst_plist" ]] && cmp -s "$tmp_plist" "$dst_plist"; then
     return 1  # unchanged
   fi
 
-  mv -f "$tmp_plist" "$dst_plist"
-  return 0  # changed/added
+  mv -f "$tmp_plist" "$dst_plist" || return 2
 }
 
 function prune_login_agents() {
