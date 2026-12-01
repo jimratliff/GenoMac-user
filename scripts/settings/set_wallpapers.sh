@@ -19,44 +19,44 @@ function conditionally_set_single_space_wallpaper() {
 function conditionally_set_wallpaper_for_user_configurer() {
   # Set wallpaper for USER_CONFIGURER if it hasn’t been done already
   report_start_phase_standard
-  
+
   run_if_user_has_not_done "$PERM_WALLPAPER_CONFIGURER_USER_HAS_BEEN_SET" \
     set_wallpaper_for_user_configurer \
     "Skipping setting wallpaper for USER_CONFIGURER, because it’s already been deployed."
-    
+
   report_end_phase_standard
 }
 
 function conditionally_set_wallpaper_for_user_switcher() {
   # Set wallpaper for the “switcher” user if it hasn’t been done already
   report_start_phase_standard
-  
+
   run_if_user_has_not_done "$PERM_WALLPAPER_SWITCHER_USER_HAS_BEEN_SET" \
     set_wallpaper_for_user_switcher \
     "Skipping setting wallpaper for “switcher” user, because it’s already been deployed."
-    
+
   report_end_phase_standard
 }
 
 function set_wallpaper_for_user_configurer() {
   # Set wallpaper for USER_CONFIGURER
   report_start_phase_standard
-  
+
   local wallpaper_path
   wallpaper_path="$GMU_WALLPAPER_CONFIGURER"
   set_all_displays_of_current_mission_control_space_to_image_at_path "$wallpaper_path"
-  
+
   report_end_phase_standard
 }
 
 function set_wallpaper_for_user_switcher() {
   # Set wallpaper for “switcher” user
   report_start_phase_standard
-  
+
   local wallpaper_path
   wallpaper_path="$GMU_WALLPAPER_SWITCHER"
   set_all_displays_of_current_mission_control_space_to_image_at_path "$wallpaper_path"
-  
+
   report_end_phase_standard
 }
 
@@ -64,23 +64,23 @@ function conditionally_set_wallpapers_for_all_spaces() {
   # Set wallpapers for all Mission Control Spaces if they (a) are wanted by this user
   # and (b) they haven’t already been set.
   report_start_phase_standard
-  
+
   if ! test_genomac_user_state "$SESH_WALLPAPERS_USER_WANTS_THEM"; then
     report_to_log "Skipping deploying wallpapers, because this user doesn’t want them."
     report_end_phase_standard
     return 0
   fi
-  
+
   if ! test_genomac_user_state "$PERM_MISSION_CONTROL_SPACES_CREATED"; then
     report_warning "User wants multiple wallpapers, but multiple Mission Control Spaces haven’t been created.${NEWLINE}Skipping wallpaper assignments."
     report_end_phase_standard
     return 0
   fi
-  
+
   run_if_user_has_not_done "$PERM_WALLPAPERS_HAVE_BEEN_SET" \
     set_wallpapers_for_all_spaces \
     "Skipping deploying wallpapers, because they’ve already been deployed."
-  
+
   report_end_phase_standard
 }
 
@@ -107,7 +107,7 @@ function set_wallpapers_for_all_spaces() {
 
   # Return to Space #1
   move_to_mission_control_space_by_number 1
-  
+
   report_end_phase_standard
 }
 
@@ -127,7 +127,7 @@ function get_path_to_wallpaper_for_mission_control_space_by_number() {
   # directly within that directory that has a valid wallpaper-image extension.
   #
   # Returns nonzero if no suitable wallpaper can be found.
-  
+
   report_start_phase_standard
 
   local -i space_number="${1:?missing space number}"
@@ -142,7 +142,7 @@ function get_path_to_wallpaper_for_mission_control_space_by_number() {
   path_of_wallpaper_container="$(get_wallpaper_container_path_for_space_number "$space_number")"
 
   if [[ -f "$path_of_wallpaper_container" ]]; then
-  
+
     if ! extension_is_valid_wallpaper_image_type "$path_of_wallpaper_container"; then
       report_fail "The file assigned to Mission Control Space ${space_number} is not a valid wallpaper image: ${path_of_wallpaper_container}"
       return 1
@@ -151,9 +151,9 @@ function get_path_to_wallpaper_for_mission_control_space_by_number() {
     path_of_wallpaper="$path_of_wallpaper_container"
 
   elif [[ -d "$path_of_wallpaper_container" ]]; then
-  
+
     directory_entries=("${path_of_wallpaper_container}"/*(Non))
-    
+
     for candidate_path in "${directory_entries[@]}"; do
       if [[ -f "$candidate_path" ]] && extension_is_valid_wallpaper_image_type "$candidate_path"; then
         path_of_wallpaper="$candidate_path"
@@ -182,7 +182,7 @@ function get_wallpaper_container_path_for_space_number() {
   # The “container” for a wallpaper is either:
   # - the wallpaper file itself, if it is at the root of USER_WALLPAPER_DIRECTORY
   # - the immediate subdirectory of USER_WALLPAPER_DIRECTORY that immediately contains the wallpaper
-  # 
+  #
   # The name of the container is encoded with a prefix of the form '1_' or '12_', followed by a string
   # that is converted to the name of the associated Space (by replacing any embedded underscores with spaces).
 
@@ -210,7 +210,7 @@ function get_wallpaper_container_path_for_space_number() {
   local path_of_wallpaper_container
   path_of_wallpaper_container="${matching_items[1]}"
   print -r -- "$path_of_wallpaper_container"
-  
+
   report_end_phase_standard
 }
 
@@ -224,7 +224,7 @@ function validate_number_of_mission_control_space() {
     report_fail "Invalid Mission Control Space number: ${space_number}"
     return 1
   fi
-  
+
   report_end_phase_standard
 }
 
@@ -262,16 +262,16 @@ function move_to_mission_control_space_by_number() {
   # 11: ⌃⌥⌘F1
   # …
   # 16: ⌃⌥⌘F6
-  
+
   report_start_phase "Entering move_to_mission_control_space_by_number : $*"
-  
+
   local sleeptime_to_allow_for_navigation_to_new_space=1
   local -i number_of_space_to_which_to_move
   number_of_space_to_which_to_move="${1:?MISSING number of space to move to}"
 
   local key_code_for_requested_mission_control_space
   local -a key_code_from_mission_control_space_number=(18 19 20 21 23 22 26 28 25 29 122 120 99 118 96 97)
-  
+
   key_code_for_requested_mission_control_space=${key_code_from_mission_control_space_number[$number_of_space_to_which_to_move]}
 
   osascript - "$key_code_for_requested_mission_control_space" <<'APPLESCRIPT'
@@ -303,10 +303,13 @@ function extension_is_valid_wallpaper_image_type() {
       report_end_phase_standard
       return 0
       ;;
+    webloc)
+      report_to_log "Skipping $extension web shortcut while checking for a wallpaper image."
+      ;;
     *)
       report_fail "Extension $extension is NOT a valid wallpaper image type."
-      report_end_phase_standard
-      return 1
       ;;
   esac
+  report_end_phase_standard
+  return 1
 }
