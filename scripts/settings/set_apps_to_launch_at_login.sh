@@ -54,8 +54,8 @@ typeset -g -A GENOMAC_LOGIN_APPS=(
   [alan]="bundle:${BUNDLE_ID_ALAN_APP}"
 )
 
-# Alfred 6 appears to set itself to launch on login when it is first configured for a use.
-# GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
+# Alfred no longer appears to turn on its launch-on-login state
+GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
 
 GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
 
