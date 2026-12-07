@@ -230,14 +230,32 @@ function define_apps_for_dock() {
   apps_for_dock+=( "$actual_path_to_app_iTerm" )
 
   # Developer apps: ChatGPT, Claude, Zed, and Tower
-  if test_genomac_user_state "$SESH_USER_IS_A_DEVELOPER"; then
-    apps_for_dock+=(
-      "$actual_path_to_app_ChatGPT"
-      "$actual_path_to_app_Claude"
-      "$actual_path_to_app_Zed"
-      "$actual_path_to_app_Tower"
-    )
+  # ChatGPT
+  if test_genomac_user_state "$SESH_CHATGPT_USER_WANTS_IT_IN_DOCK"; then
+    apps_for_dock+=( "$actual_path_to_app_ChatGPT" )
   fi
+
+  # Claude
+  if test_genomac_user_state "$SESH_CLAUDE_USER_WANTS_IT_IN_DOCK"; then
+    apps_for_dock+=( "$actual_path_to_app_Claude" )
+  fi
+
+  # Zed
+  if test_genomac_user_state "$SESH_ZED_USER_WANTS_IT_IN_DOCK"; then
+    apps_for_dock+=( "$actual_path_to_app_Zed" )
+  fi
+
+  # Tower
+  if test_genomac_user_state "$SESH_ZED_USER_WANTS_IT_IN_DOCK"; then
+    apps_for_dock+=( "$actual_path_to_app_Tower" )
+  fi
+
+  # if test_genomac_user_state "$SESH_USER_IS_A_DEVELOPER"; then
+  #   apps_for_dock+=(
+  #     "$actual_path_to_app_Zed"
+  #     "$actual_path_to_app_Tower"
+  #   )
+  # fi
 
   # System Settings is unconditional
   apps_for_dock+=( "$actual_path_to_app_System_Settings" )

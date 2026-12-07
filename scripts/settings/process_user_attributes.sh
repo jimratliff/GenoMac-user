@@ -73,6 +73,10 @@ function set_user_preferences_for_attribute() {
       report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_BAREBONES}"
       set_genomac_user_state "$SESH_USER_WANTS_ONLY_BAREBONES_CONFIG"
       ;;
+    "${USER_ATTRIBUTE_CHATGPT_IN_DOCK}")
+      report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_CHATGPT_IN_DOCK}"
+      set_genomac_user_state "$SESH_CHATGPT_USER_WANTS_IT_IN_DOCK"
+    ;;
     "${USER_ATTRIBUTE_CHESSPLAYER}")
       report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_CHESSPLAYER}"
       set_genomac_user_state "$SESH_USER_IS_A_CHESSPLAYER"
@@ -86,6 +90,10 @@ function set_user_preferences_for_attribute() {
     "${USER_ATTRIBUTE_DEVELOPER}")
       report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_DEVELOPER}"
       set_genomac_user_state "$SESH_USER_IS_A_DEVELOPER"
+      set_genomac_user_state "$SESH_CHATGPT_USER_WANTS_IT_IN_DOCK"
+      set_genomac_user_state "$SESH_CLAUDE_USER_WANTS_IT_IN_DOCK"
+      set_genomac_user_state "$SESH_ZED_USER_WANTS_IT_IN_DOCK"
+      set_genomac_user_state "$SESH_TOWER_USER_WANTS_IT_IN_DOCK"
       ;;
     "${USER_ATTRIBUTE_DOWNIE}")
       report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_DOWNIE}"
