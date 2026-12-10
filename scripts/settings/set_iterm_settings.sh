@@ -16,7 +16,7 @@ function set_iterm_settings() {
   # The default value, Regular, corresponds to 1
   defaults write ${domain} TabStyleWithAutomaticOption -int 1 ; success_or_not
 
-  report_adjust_setting "TUrn OFF confirm ⌘Q Quit"
+  report_adjust_setting "Turn OFF confirm ⌘Q Quit"
   defaults write ${domain} PromptOnQuit -bool false ; success_or_not
 
   # The following settings apply to the Default profile
