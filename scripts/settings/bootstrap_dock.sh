@@ -150,30 +150,37 @@ function define_apps_for_dock() {
   ############### Construct apps_for_dock
 
   # 1Password is unconditional
+  report_adjust_setting "Add 1Password to Dock"
   local -a apps_for_dock=(
     "$actual_path_to_app_1Password"
   )
 
   # OfficeTime.app
   if test_genomac_user_state "$SESH_OFFICETIME_USER_WANTS_IT"; then
+    report_adjust_setting "Add OfficeTime to Dock"
     apps_for_dock+=( "$actual_path_to_app_OfficeTime" )
   fi
 
   # Mail.app
   if test_genomac_user_state "$SESH_APPLE_MAIL_APP_USER_WANTS_IT"; then
+    report_adjust_setting "Add Mail.app to Dock"
     apps_for_dock+=( "$actual_path_to_app_Mail_app" )
   fi
 
   # Proton Mail Bridge.app
   if test_genomac_user_state "$SESH_PROTON_MAIL_BRIDGE_USER_WANTS_IT"; then
+    report_adjust_setting "Add Proton Mail Bridge to Dock"
     apps_for_dock+=( "$actual_path_to_app_Proton_Mail_Bridge" )
   fi
 
   # Safari is only browser in Dock for barebones; otherwise Waterfox and Helium
   # (which empirically rise and fall together, adjacent in the Dock)
   if test_genomac_user_state "$SESH_USER_WANTS_ONLY_BAREBONES_CONFIG"; then
+    report_adjust_setting "Add Safari to Dock"
     apps_for_dock+=( "$actual_path_to_app_Safari" )
   else
+    report_adjust_setting "Add Waterfox to Dock"
+    report_adjust_setting "Add Helium to Dock"
     apps_for_dock+=(
       "$actual_path_to_app_Waterfox"
       "$actual_path_to_app_Helium"
@@ -182,71 +189,85 @@ function define_apps_for_dock() {
 
   # Safari
   if test_genomac_user_state "$SESH_SAFARI_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Safari to Dock"
     apps_for_dock+=( "$actual_path_to_app_Safari" )
   fi
 
   # Raindrop.io
   if test_genomac_user_state "$SESH_RAINDROP_IO_USER_WANTS_IT"; then
+    report_adjust_setting "Add Raindrop.io to Dock"
     apps_for_dock+=( "$actual_path_to_app_Raindrop_io" )
   fi
 
   # Obsidian
   if test_genomac_user_state "$SESH_OBSIDIAN_USER_WANTS_IT"; then
+    report_adjust_setting "Add Obsidian to Dock"
     apps_for_dock+=( "$actual_path_to_app_Obsidian" )
   fi
 
   # Microsoft Word
   if test_genomac_user_state "$SESH_MICROSOFT_WORD_USER_WANTS_IT"; then
+    report_adjust_setting "Add Microsoft Word to Dock"
     apps_for_dock+=( "$actual_path_to_app_Microsoft_Word" )
   fi
 
   # GraphicConverter
   if test_genomac_user_state "$SESH_GRAPHICCONVERTER_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add GraphicConverter to Dock"
     apps_for_dock+=( "$actual_path_to_app_GraphicConverter" )
   fi
 
   # Elmedia Video Player
   if test_genomac_user_state "$SESH_ELMEDIA_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Elmedia Video Player to Dock"
     apps_for_dock+=( "$actual_path_to_app_Elmedia_Video_Player" )
   fi
 
   # HIARCS Chess Explorer Pro
   if test_genomac_user_state "$SESH_HIARCS_CHESS_EXPLORER_PRO_USER_WANTS_IT"; then
+    report_adjust_setting "Add HIARCS Chess Explorer Pro to Dock"
     apps_for_dock+=( "$actual_path_to_app_HIARCS_Chess_Explorer_Pro" )
   fi
 
   # Downie
   if test_genomac_user_state "$SESH_DOWNIE_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Downie to Dock"
     apps_for_dock+=( "$actual_path_to_app_Downie" )
   fi
 
   # Name Mangler
   if test_genomac_user_state "$SESH_NAME_MANGLER_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Name Mangler to Dock"
     apps_for_dock+=( "$actual_path_to_app_Name_Mangler" )
   fi
 
   # iTerm is unconditional:
   # Needed by every GenoMac-configured user, even non-developers in order to run GenoMac-user
+  report_adjust_setting "Add iTerm to Dock"
   apps_for_dock+=( "$actual_path_to_app_iTerm" )
 
   # Developer apps: ChatGPT, Claude, Zed, and Tower
   # ChatGPT
   if test_genomac_user_state "$SESH_CHATGPT_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add ChatGPT to Dock"
     apps_for_dock+=( "$actual_path_to_app_ChatGPT" )
   fi
 
   # Claude
   if test_genomac_user_state "$SESH_CLAUDE_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Claude to Dock"
     apps_for_dock+=( "$actual_path_to_app_Claude" )
   fi
 
   # Zed
   if test_genomac_user_state "$SESH_ZED_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Zed to Dock"
     apps_for_dock+=( "$actual_path_to_app_Zed" )
   fi
 
   # Tower
   if test_genomac_user_state "$SESH_TOWER_USER_WANTS_IT_IN_DOCK"; then
+    report_adjust_setting "Add Tower to Dock"
     apps_for_dock+=( "$actual_path_to_app_Tower" )
   fi
 
