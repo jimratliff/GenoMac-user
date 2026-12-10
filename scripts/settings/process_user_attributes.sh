@@ -46,6 +46,18 @@ function set_user_preferences_from_attributes() {
     set_user_preferences_for_attribute "$attribute_name"
   done
 
+  # Several user attributes turn on SESH_USER_IS_A_DEVELOPER. The implications of that are manifested here.
+  if test_genomac_user_state "$SESH_USER_IS_A_DEVELOPER"; then
+    report_action_taken_to_log "Turn on flags for Git and GitHub configuration."
+    set_genomac_user_state "$SESH_USER_WANTS_TO_COMMIT_ON_GITHUB"
+    set_genomac_user_state "$SESH_1PASSWORD_USER_WANTS_TO_CONFIGURE_SSH_AGENT"
+    set_genomac_user_state "$SESH_REPOSITORIES_DIRECTORY_USER_WANTS_IT"
+    set_genomac_user_state "$SESH_CHATGPT_USER_WANTS_IT_IN_DOCK"
+    set_genomac_user_state "$SESH_CLAUDE_USER_WANTS_IT_IN_DOCK"
+    set_genomac_user_state "$SESH_ZED_USER_WANTS_IT_IN_DOCK"
+    set_genomac_user_state "$SESH_TOWER_USER_WANTS_IT_IN_DOCK"
+  fi
+
   report_end_phase_standard
 }
 
@@ -203,17 +215,6 @@ function set_user_preferences_for_attribute() {
       report_warning "No user-preference behavior is defined for attribute: $attribute_name"
       ;;
   esac
-
-  if test_genomac_user_state "$SESH_USER_IS_A_DEVELOPER"; then
-    report_action_taken_to_log "Turn on flags for Git and GitHub configuration."
-    set_genomac_user_state "$SESH_USER_WANTS_TO_COMMIT_ON_GITHUB"
-    set_genomac_user_state "$SESH_1PASSWORD_USER_WANTS_TO_CONFIGURE_SSH_AGENT"
-    set_genomac_user_state "$SESH_REPOSITORIES_DIRECTORY_USER_WANTS_IT"
-    set_genomac_user_state "$SESH_CHATGPT_USER_WANTS_IT_IN_DOCK"
-    set_genomac_user_state "$SESH_CLAUDE_USER_WANTS_IT_IN_DOCK"
-    set_genomac_user_state "$SESH_ZED_USER_WANTS_IT_IN_DOCK"
-    set_genomac_user_state "$SESH_TOWER_USER_WANTS_IT_IN_DOCK"
-  fi
 
   report_end_phase_standard
 }
