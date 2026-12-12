@@ -59,7 +59,9 @@ GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
 
 GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
 
-GENOMAC_LOGIN_APPS[bookmarkbar]="bundle:${BUNDLE_ID_BOOKMARKBAR}"
+# GENOMAC_LOGIN_APPS[bookmarkbar]="bundle:${BUNDLE_ID_BOOKMARKBAR}"
+
+GENOMAC_LOGIN_APPS[linkler]="bundle:${BUNDLE_ID_LINKLER}"
 
 # Keyboard Maestro uses a path-based launch because it is a nested app bundle; bundle-id unreliable at login
 GENOMAC_LOGIN_APPS[keyboard-maestro-engine]="path:/Applications/Keyboard Maestro.app/Contents/MacOS/Keyboard Maestro Engine.app"
