@@ -14,6 +14,8 @@ function set_linkler_settings() {
   # Set settings for Linkler.
   report_start_phase_standard
 
+  report_action_taken "Implementing settings for Linkler"
+
   local domain
   local path_user_linkler_directory
 
