@@ -30,9 +30,10 @@ safe_source "${GMU_SETTINGS_SCRIPTS}/perform_stow_dotfiles.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/process_user_attributes.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_apps_to_launch_at_login.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_barebones_settings.sh"
+safe_source "${GMU_SETTINGS_SCRIPTS}/set_bettertouchtool_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_finder_sidebar_favorites.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_hiarcs_cd_pro_settings.sh"
-safe_source "${GMU_SETTINGS_SCRIPTS}/set_bettertouchtool_settings.sh"
+safe_source "${GMU_SETTINGS_SCRIPTS}/set_linkler_settings.sh.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_mail_app_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_microsoft_word_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_mission_control_assign_to_options.sh"
@@ -180,7 +181,10 @@ function subdermis() {
     # Importing bookmarks into browsers relies on bookmark files in Dropbox
     # conditionally_install_bookmarks_into_browsers     # scripts/installations/install_bookmarks_into_browsers.sh
 
-    conditionally_install_reference_copy_bookmarkbar_bookmarks # scripts/settings/set_bookmarkbar_settings.sh
+    # conditionally_install_reference_copy_bookmarkbar_bookmarks # scripts/settings/set_bookmarkbar_settings.sh
+
+    # Linkler bookmarks are stored in Dropbox
+    conditionally_set_linkler_settings
 
     # Create aliases in the Dock to the user’s chosen directories/files stored in designated directory
     conditionally_create_user_specified_Finder_alias_files_in_Dock_folder       # scripts/settings/alias_objects_to_Dock.sh
