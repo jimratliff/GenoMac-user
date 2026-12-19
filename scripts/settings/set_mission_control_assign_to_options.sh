@@ -7,6 +7,7 @@ function implement_mission_control_assign_to_options_for_selected_apps(){
   set_bundle_id_to_AllSpaces "${BUNDLE_ID_ACTIVITY_MONITOR}"
   set_bundle_id_to_AllSpaces "${BUNDLE_ID_CALENDAR}"
   set_bundle_id_to_AllSpaces "${BUNDLE_ID_CONTACTS}"
+  set_bundle_id_to_AllSpaces "${BUNDLE_ID_LINKLER}"
   set_bundle_id_to_AllSpaces "${BUNDLE_ID_NOTES}"
   set_bundle_id_to_AllSpaces "${BUNDLE_ID_REMINDERS}"
   set_bundle_id_to_AllSpaces "${BUNDLE_ID_STICKIES}"
@@ -18,7 +19,7 @@ function implement_mission_control_assign_to_options_for_selected_apps(){
 
   # Belt-and-suspenders approach to cementing our changes
   killall Dock
-  
+
   report_end_phase_standard
 }
 
