@@ -9,39 +9,54 @@
 
 {
 
+  // Auto-update set to false because Zed won’t let a normal (non-Homebrew) user update.
+  "auto_update": false,
+
   //Auto-install extensions and themes
-  "cursor_shape": "underline",
   "auto_install_extensions": {
 	  "just": true,  // Just language support
       "vscode-dark-high-contrast": true,
       "vscode-icons": true
-    },
-
-  // Auto-update set to false because Zed won’t let a normal (non-Homebrew) user update.
-  "auto_update": false,
-
-  // UI elements
-  "ui_font_family": ".SystemUIFont",
-  "ui_font_size": 14,
-
-  "tabs": {
-  	"file_icons": true,
   },
 
-  "scrollbar": {
-    "show": "system"
-  },
+  // Zed window settings
 
-  // Appearance
+  "fullscreen_mode": "simple", // Do NOT user macOS’s fullscreen mode
 
-  "experimental.theme_overrides": {
-    "editor.wrap_guide": "#333",
+  "project_panel": {
+  	"dock": "left",
+    "sort_mode": "mixed"  // Mix files and directories together when sorting
   },
 
   "theme": {
     "mode": "dark",
-    "light": "One Light",
-    "dark": "VSCode Dark High Contrast"
+    "dark": "One Dark",
+    "light": "One Light"
+  },
+  "theme_overrides": {
+    "One Dark": {
+    // High-contrast pitch-black surfaces
+    "background": "#000000",
+    "editor.background": "#000000",
+    "editor.gutter.background": "#000000",
+    "toolbar.background": "#000000",
+    "tab_bar.background": "#000000",
+    "tab.active_background": "#000000",
+    "tab.inactive_background": "#0a0a0a",
+    "panel.background": "#000000",
+    "status_bar.background": "#000000",
+    "title_bar.background": "#000000",
+    "border": "#333333",
+
+    // Your existing custom rules
+    "editor.active_line.background": "#ff00ff33",                  // Create contrast background for current line
+    // "editor.document_highlight.bracket_background": "#888888AA", // Controls cursor bracket-pair highlight
+    "editor.document_highlight.bracket_background": "#00000000",   // Turns off cursor bracket-pair highlight, in favor of colorize_brackets
+    "editor.invisible": "#888888AA",                               // Make whitespace indicators more visible
+    "editor.wrap_guide": "#333333",
+    "scrollbar.thumb.background": "#88888899",                     // Make the scrollbar “thumb” more visible
+    "scrollbar.thumb.hover_background": "#88888899"                // Make the scrollbar “thumb” more visible
+    }
   },
 
   "icon_theme": {
@@ -50,19 +65,72 @@
     "dark": "VSCode Icons for Zed (Dark Official Icons)"
   },
 
-  // Buffer stuff
-  "buffer_font_family": "FiraCode Nerd Font Mono",
-  "buffer_font_size": 12,
-  "buffer_font_features": {
-     // Disable ligatures:
-     "calt": false
+  "ui_font_family": ".SystemUIFont",
+  "ui_font_size": 14,
+
+  // Panes
+
+  "preview_tabs": {
+    "enabled": false // Guarantees that an opened file will not disappear by being replaced by a subsequent preview tab.
   },
 
-  "soft_wrap": "preferred_line_length",
+  "pane_split_direction_vertical": "right",
+
+  "scrollbar": {
+    "show": "auto",
+    "selected_text": false,
+    "selected_symbol": false,
+    "diagnostics": "all",
+  },
+
+  "tabs": {
+    "close_position": "left",
+   	"file_icons": true,
+  },
+
+  // Content of a pane
+
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware",
+    "background_coloring": "indent_aware"
+  },
+
+  "cursor_shape": "bar",
+  // "cursor_shape": "block",
+  // "cursor_shape": "underline",
+  // "cursor_shape": "hollow",
+
+  "cursor_animation": {
+    "enabled": true
+  },
+
+  "current_line_highlight": "all",
+
+  "sticky_scroll": {
+    "enabled": false  							// Keeps enclosing scopes visible at top of editor while scrolling.
+  },
+
+  "seed_search_query_from_cursor": "selection", // Populate search query only with text selection.
+
+  "extend_comment_on_newline": false, 			// Do NOT start a new line with a comment when previous line is a comment
+
+  "selection_highlight": false,                 // Don’t highlight all occurrences of selected text
+
+  // Buffer stuff
+  "buffer_font_family": "FiraCode Nerd Font Mono",
+  "buffer_font_size": 13,
+  "buffer_font_features": {
+     "calt": false // Disable ligatures
+  },
+
+  "soft_wrap": "editor_width",
   "preferred_line_length": 120,
   "show_wrap_guides": true,
   "wrap_guides": [80, 100, 120],
-  "hard_tabs": true,
+
+  "hard_tabs": true,  // Tab key inserts a literal tab character, not spaces
+  "tab_size": 4,
 
   "show_whitespaces": "all",
   "whitespace_map": {
@@ -71,14 +139,16 @@
   },
 
   "colorize_brackets": true,
+
   "show_completion_documentation": false,
   "show_completions_on_input": false,
+
   "format_on_save": "off",
 
   // Mulibuffer stuff
 
-    // Double-click on excerpt to open its original file
-  "double_click_in_multibuffer": "open",
+
+  "double_click_in_multibuffer": "open",        // Double-click on excerpt to open its original file
 
   // Terminal stuff
   "terminal": {
@@ -93,14 +163,8 @@
     }
   },
 
-  "project_panel": {
-    "sort_mode": "mixed"
-  },
   "file_finder": {
     "modal_max_width": "medium"
-  },
-  "message_editor": {
-    "auto_replace_emoji_shortcode": false
   },
 
   "collaboration_panel": { "button": false },
