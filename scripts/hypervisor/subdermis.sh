@@ -32,7 +32,7 @@ safe_source "${GMU_SETTINGS_SCRIPTS}/set_apps_to_launch_at_login.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_barebones_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_bettertouchtool_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_finder_sidebar_favorites.sh"
-safe_source "${GMU_SETTINGS_SCRIPTS}/set_hiarcs_cd_pro_settings.sh"
+safe_source "${GMU_SETTINGS_SCRIPTS}/set_hiarcs_ce_pro_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_linkler_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_mail_app_settings.sh"
 safe_source "${GMU_SETTINGS_SCRIPTS}/set_microsoft_word_settings.sh"
@@ -168,7 +168,7 @@ function subdermis() {
 
     # HIARCS Chess Explorer Pro must be configured *after* Keyboard Maestro, because activating HIARCS’s license uses a
     # custom Keyboard Maestro macro
-    conditionally_configure_hiarcs_ce_pro               # scripts/settings/set_hiarcs_cd_pro_settings.sh
+    conditionally_configure_hiarcs_ce_pro               # scripts/settings/set_hiarcs_ce_pro_settings.sh
 
     # Deploy wallpapers to each Space
     # Located here because these wallpapers are typically stored in Dropbox
