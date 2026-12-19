@@ -19,6 +19,9 @@ function set_iterm_settings() {
   report_adjust_setting "Turn OFF confirm ⌘Q Quit"
   defaults write ${domain} PromptOnQuit -bool false ; success_or_not
 
+  report_adjust_setting "Turn OFF confirm closing multiple sessions"
+  defaults write ${domain} OnlyWhenMoreTabs -bool false ; success_or_not
+
   # The following settings apply to the Default profile
 
   report_adjust_setting "Change default font to Fira Code Nerd Font"
