@@ -33,6 +33,9 @@ set -euo pipefail
 # - The following apps *do* launch at user login, but aren’t handled here because they
 # 	have their own login helper:
 # 	- Dropbox:      "bundle:com.getdropbox.dropbox"
+#
+#   Specifically for SpaceJump, if you launch via launch agent, it displays a window every startup
+#   that must be dismissed. Thus, we use a one-time interactive step to flip the launch-at-login switch.
 #   - SpaceJump     "bundle:com.ideabridge.spacejump"
 #
 ###############################################################################
@@ -66,12 +69,10 @@ GENOMAC_LOGIN_APPS[linkler]="bundle:${BUNDLE_ID_LINKLER}"
 # Keyboard Maestro uses a path-based launch because it is a nested app bundle; bundle-id unreliable at login
 GENOMAC_LOGIN_APPS[keyboard-maestro-engine]="path:/Applications/Keyboard Maestro.app/Contents/MacOS/Keyboard Maestro Engine.app"
 
-if test_genomac_user_state "$SESH_SPACEJUMP_USER_WANTS_IT"; then
-  # SpaceJump is removed here because, when launched by a launch agent, it opens a dialog box, when then needs
-  # to be manually closed.
-  # However, now a one-time interactive step is required to turn on “Launch at login,” because that can’t be
-  # set with defaults write.
-  # GENOMAC_LOGIN_APPS[spacejump]="bundle:${BUNDLE_ID_SPACEJUMP}"
+if test_genomac_user_state "$SESH_PROTON_DRIVE_USER_WANTS_IT"; then
+  # Proton Drive is giving errors when trying to implement a request to set the launch-on-login switch.
+  # Therefore I’m adding it as a launch agent.
+  # GENOMAC_LOGIN_APPS[protondrive]="bundle:${BUNDLE_ID_PROTON_DRIVE}"
 fi
 
 
