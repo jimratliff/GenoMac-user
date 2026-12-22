@@ -55,16 +55,14 @@ function hypervisor() {
 
   migrate_user_states "MIGRATION_ID_2026_10_21_1859" --run "delete_GraphicConverter_preference_domain"
   migrate_user_states "MIGRATION_ID_2026_10_27_1052" --delete "$PERM_FINDER_SIDEBAR_HAS_BEEN_ARRANGED_FOR_NONBAREBONES_USER"
-  migrate_user_states "MIGRATION_ID_2026_10_27_1053" --delete "$PERM_WALLPAPERS_HAVE_BEEN_SET"
   migrate_user_states "MIGRATION_ID_2026_10_27_1054" --delete "$PERM_SPACE_NAMES_HAVE_BEEN_RECORDED_BY_SPACEJUMP"
-  migrate_user_states "MIGRATION_ID_2026_10_27_1055" --delete "$PERM_DOCK_BASE_PERSISTENT_APPS_HAVE_BEEN_SPECIFIED"
   migrate_user_states "MIGRATION_ID_2026_11_10_2121" --run "fetch_repo_tags"
   migrate_user_states "MIGRATION_ID_2026_11_15_1947" --delete "$PERM_DEFAULT_BROWSER_HAS_BEEN_SET"
-  migrate_user_states "MIGRATION_ID_2026_12_09_1858" --delete "$PERM_DOCK_BASE_PERSISTENT_APPS_HAVE_BEEN_SPECIFIED"
-  migrate_user_states "MIGRATION_ID_2026_12_10_1818" --delete "$PERM_DOCK_BASE_PERSISTENT_APPS_HAVE_BEEN_SPECIFIED"
+  migrate_user_states "MIGRATION_ID_2026_12_21_1228" --delete "$PERM_DOCK_BASE_PERSISTENT_APPS_HAVE_BEEN_SPECIFIED"
+  migrate_user_states "MIGRATION_ID_2026_12_21_1230" --delete "$PERM_WALLPAPERS_HAVE_BEEN_SET"
 
   # Following migration is in response to SpaceJump appearing to be unlicensed after update from macOS 27.0.1 to 27.2
-  migrate_user_states "MIGRATION_ID_2026_11_04_1648" --delete "$PERM_SPACEJUMP_LICENSE_HAS_BEEN_ACTIVATED"
+  migrate_user_states "MIGRATION_ID_2026_12_21_1712" --delete "$PERM_SPACEJUMP_LICENSE_HAS_BEEN_ACTIVATED"
 
   ############### END MIGRATIONS
 
