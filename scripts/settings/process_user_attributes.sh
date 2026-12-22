@@ -191,10 +191,6 @@ function set_user_preferences_for_attribute() {
       set_genomac_user_state "$SESH_USER_IS_AN_ACCOUNT_SWITCHER"
       set_genomac_user_state "$SESH_WALLPAPER_SWITCHER_USER_WANTS_IT"
       ;;
-    "${USER_ATTRIBUTE_SYNC_COM}")
-      report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_SYNC_COM}"
-      set_genomac_user_state "$SESH_SYNC_COM_USER_WANTS_IT"
-      ;;
     "${USER_ATTRIBUTE_WALLPAPERS}")
       report_action_taken_to_log "Setting preferences for attribute: ${USER_ATTRIBUTE_WALLPAPERS}"
       set_genomac_user_state "$SESH_WALLPAPERS_USER_WANTS_THEM"
