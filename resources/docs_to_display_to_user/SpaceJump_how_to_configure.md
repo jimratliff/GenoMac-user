@@ -15,9 +15,9 @@ tell SpaceJump to launch on log in.
 - ❑ Open the SpaceJump settings dialog box by (a) go to the SpaceJump status item and
   (b) click on the gear icon (⚙️) in the lower left corner of the menu.
 - ❑ In the left sidebar, find and click on ”⚙️ General”
-- You will see the General tab
-- You’ll see “Startup”
-- ❑ Toggle ✅ “Launch at login”
+	- » General
+		- » Startup
+			- ❑ Toggle ✅ “Launch at login”
 - ❑ Close the dialog box.
 
 ## Return to terminal and acknowledge
