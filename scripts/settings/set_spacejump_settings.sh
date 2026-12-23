@@ -15,11 +15,15 @@ function conditionally_configure_spacejump() {
 
   run_if_user_has_not_done "$PERM_SPACEJUMP_LICENSE_HAS_BEEN_ACTIVATED" \
     activate_spacejump_license \
-    "Skipping activating SpaceJump license, because this has already been done in the past"
+    "Skipping activating SpaceJump license, because this has already been done in the past."
+
+  run_if_user_has_not_done "$PERM_SPACEJUMP_LAUNCH_ON_LOGIN_HAS_BEEN_INTERACTIVELY_SET" \
+    interactive_set_SpaceJump_to_launch_at_login \
+    "Skipping specifying SpaceJump to launch at login because this has been done before."
 
   run_if_user_has_not_done "$PERM_SPACE_NAMES_HAVE_BEEN_RECORDED_BY_SPACEJUMP" \
     specify_Space_names_in_SpaceJump \
-    "Skipping specifying Space names in SpaceJump because this has been done before."
+    "Skipping specifying Space names in SpaceJump because this has been done before
 
   report_end_phase_standard
 }
@@ -109,6 +113,20 @@ function activate_spacejump_license() {
   defaults write $domain "license_last_validation" -date "$now_utc_as_type_date" ; success_or_not
 
   invalidate_preferences_cache
+
+  report_end_phase_standard
+}
+
+function interactive_set_SpaceJump_to_launch_at_login() {
+
+  report_start_phase_standard
+
+  report "Time to configure SpaceJump! I’ll launch it, and open a window with instructions for next steps"
+
+  launch_app_and_prompt_user_to_act \
+    --show-doc "${GMU_DOCS_TO_DISPLAY}/SpaceJump_how_to_configure.md" \
+    "$BUNDLE_ID_SPACEJUMP" \
+    "Follow the instructions in the Quick Look window to configure SpaceJump."
 
   report_end_phase_standard
 }
