@@ -10,10 +10,10 @@ We *could* assign a LaunchAgent to do this, but then, every time the user logs i
 would open a window the user would immediately want to close. Thus, we need you to *manually*
 tell SpaceJump to launch on log in.
 
-# Find the open SpaceJump dialog box (or open SpaceJump with Spotlight)
-- Hypervisor may have opened SpaceJump for you.
-  - ❑ If not, use Spotlight (⌘␣) to launch SpaceJump
-- ❑ Look for its open dialog box.
+# Open the SpaceJump dialog 
+- Hypervisor will have opened SpaceJump for you.
+- ❑ Open the SpaceJump settings dialog box by (a) go to the SpaceJump status item and
+  (b) click on the gear icon (⚙️) in the lower left corner of the menu.
 - ❑ In the left sidebar, find and click on ”⚙️ General”
 - You will see the General tab
 - You’ll see “Startup”
