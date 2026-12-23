@@ -50,7 +50,7 @@ The below tree diagram indicates only those elements that are recognized by Geno
         - Bookmarks/
           - Linkler[^LINKLER_DIRECTORY]
 	          - ⚡️ Quick Links.md
-						- 0_Linkler_list_of_subscriptions.jsonl
+	          - 0_Linkler_list_of_subscriptions.jsonl
         - Meta
           - finder_sidebar_favorites_name_path_pairs.jsonl[^FINDER_SIDEBAR_FAVORITES]
           - Internet_Accounts_how_to_configure_accounts.md[^INTERNET_ACCOUNTS_FILE_IS_OPTIONAL]
