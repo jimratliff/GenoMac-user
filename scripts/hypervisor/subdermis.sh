@@ -1,7 +1,6 @@
 #!/usr/bin/env zsh
 
 # Source required files
-safe_source "${GMU_INSTALLATION_SCRIPTS}/install_bookmarks_into_browsers.sh"
 safe_source "${GMU_INSTALLATION_SCRIPTS}/install_witch_prefpane.sh"
 safe_source "${GMU_INSTALLATION_SCRIPTS}/make_development_clones.sh"
 safe_source "${GMU_INSTALLATION_SCRIPTS}/make_directory_for_Dock_aliases.sh"
