@@ -5,8 +5,8 @@
 > This task will be re-presented to you next time you run the Hypervisor.
 
 # Why do *I* have to do this? (Can’t the 🤖 do it?)
-We want SpaceJump to automatically launch when the user logs into their macOSS account.
-We *could* assign a LaunchAgent to do this, but then every time the user logs in, SpaceJump
+We want SpaceJump to automatically launch when the user logs into their macOS account.
+We *could* assign a LaunchAgent to do this, but then, every time the user logs in, SpaceJump
 would open a window the user would immediately want to close. Thus, we need you to *manually*
 tell SpaceJump to launch on log in.
 
