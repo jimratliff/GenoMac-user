@@ -21,6 +21,12 @@ The below tree diagram indicates only those elements that are recognized by Geno
     - BetterTouchTool/
       - LICENSE/
         - bettertouchtool.bttlicense[^BTT_LICENSE_COPIED_AUTOMAGICALLY]
+    - Bookmarks
+	    - Linkler[^PREFERENCES_COMMON_LINKLER_NOT_DEFINED_PROJECT_GENOMAC]
+					- Common_bookmark_collections
+						- 🤖 Cyber.md
+						- 🔥 Hot.md
+						- …
     - Keyboard_Maestro/
       - Keyboard Maestro Macros.kmsync[^KM_PREF_SYNCING_ENABLED_AUTOMATICALLY]
     - Sidebar_dividers/[^SIDEBAR_DIVIDERS_NOT_USED_BY_GENOMAC_USER]
@@ -42,14 +48,9 @@ The below tree diagram indicates only those elements that are recognized by Geno
     - $USER/
       - Prefs/
         - Bookmarks/
-          - BookmarkBar_bookmarks/[^BOOKMARK_BAR_OPTIONAL]
-            - BookmarkBar Backup.json
-          - Bookmarks_to_restore/[^BOOKMARKS_TO_RESTORE_OPTIONAL]
-            - Helium/
-              - Backup[^HELIUM_BOOKMARKS]
-            - Waterfox/
-              - Waterfox_bookmarks_to_restore.json[^WATERFOX_BOOKMARKS]
-          - Bookmarks.md[^BOOKMARKS_MD_NOT_USED_BY_GENOMAC]
+          - Linkler[^LINKLER_DIRECTORY]
+	          - ⚡️ Quick Links.md
+						- 0_Linkler_list_of_subscriptions.jsonl
         - Meta
           - finder_sidebar_favorites_name_path_pairs.jsonl[^FINDER_SIDEBAR_FAVORITES]
           - Internet_Accounts_how_to_configure_accounts.md[^INTERNET_ACCOUNTS_FILE_IS_OPTIONAL]
@@ -71,23 +72,17 @@ The below tree diagram indicates only those elements that are recognized by Geno
 
 [^BTT_LICENSE_COPIED_AUTOMAGICALLY]: The BetterTouchTool license file is copied from its Dropbox location to `$HOME/Library/Application Support/BetterTouchTool` by the function `install_btt_license_file`.
 
+[^PREFERENCES_COMMON_LINKLER_NOT_DEFINED_PROJECT_GENOMAC]: This directory is *not* defined by any shell variable in genomac-user. It is merely a conventional location for all users to find common bookmark assets to which to “subscribe” with Linkler. This path typically *is* referenced by each user’s `~/…/Dropbox/Users/$USER/Prefs/Bookmarks/Linkler/0_Linkler_list_of_subscriptions.jsonl` list of Linkler subscriptions.
+
 [^KM_PREF_SYNCING_ENABLED_AUTOMATICALLY]: The syncing of this Keyboard Maestro macro file is enabled automatically by the function `enable_keyboard_maestro_macro_syncing`.
 
 [^SIDEBAR_DIVIDERS_NOT_USED_BY_GENOMAC_USER]: Although these Finder sidebar divider files are listed here, nothing about GenoMac-user actually requires that they exist. Their presence is more of a useful convention. The directory Sidebar_dividers contains multiple instances or nearly identical files whose filenames are intended to serve as occupants of the Finder sidebar that serve merely as separators between groups of other sidebar occupants. Each file’s name is of the form: ten hyphens followed by one or two digit number. The number is unique within the set, allowing all instances to coexist within a single directory. The unique number also allow them to be distinguishable, so it is clear what the next divider should be when an additional new one is needed.
 
 [^SPACEJUMP_LICENSE_ACTIVATION]: During the activation of the license for SpaceJump, the function `get_license_key_for_spacejump` reads `SpaceJump_license_key.txt` to find the license key on the first line that is neither (a) a comment (begins with '#') nor (b) blank. The function `activate_spacejump_license` then writes the license key to SpaceJump’s .plist.
 
-[^WHERE_WITCH_LICENSE_FILES_ARE_FOUND]: You can find your Many Tricks license files at: «~/Library/Application Support/Many Tricks/Licenses». See also “[FAQ: How do I copy my licenses to another computer?](https://manytricks.com/osticket/kb/faq.php?id=2)”
+[^WHERE_WITCH_LICENSE_FILES_ARE_FOUND]: You can find your Many Tricks license files at: «~/Library/Application Support/Many Tricks/Licenses». See also “[FAQ: How do I copy my licenses to another computer?](https://manytricks.com/osticket/kb/faq.php?id=2
 
-[^BOOKMARK_BAR_OPTIONAL]: This directory is optional. If this directory exists, and if it contains a file named `BookmarkBar Backup.json`, the bookmarks in that file will supply the bookmarks to be displayed by the app Bookmark Bar. (`BookmarkBar Backup.json` is the file produced by Bookmark Bar when its full set of bookmarks are exported via Preferences » Bookmarks, then “Export”.)
-
-[^BOOKMARKS_TO_RESTORE_OPTIONAL]: This directory is optional. It is required by Project GenoMac only if there is at least one browser for which it is desired to install bookmarks, in which case at least one browser-specific subfolder, e.g. `Bookmarks_to_restore/Waterfox` must be supplied.
-
-[^HELIUM_BOOKMARKS]: Helium bookmarks are supplied as a file that will copied verbatim to be an extensionless `Backup` file in Helium’s default-profile directory. If multiple files exist in this `…/Bookmarks/Bookmarks_to_restore/Helium` directory, the alphabetically last file is chosen to install.
-
-[^WATERFOX_BOOKMARKS]: Waterfox bookmarks are supplied by a `.json` file that results from (a) choosing the menu item **Bookmarks** » **Manage Bookmarks** (⇧⌘O), (b) clicking on the export/import icon (↓↑), and then (c) choosing **Backup…** from the popup menu. The configuring user manually chooses which of possibly multiple `.json` files to pick. See “Restore bookmarks from backup or move them to another computer,” Mozilla Support, for the process by which to backup and restore bookmarks. (This is superior to exporting/importing, because backup/restore ensures the restored version has the same folder structure as the original.)
-
-[^BOOKMARKS_MD_NOT_USED_BY_GENOMAC]: The `Bookmarks.md` file is not explicitly referenced by GenoMac-user, but this method of syncing a user’s bookmarks across machines is the solution anticipated by GenoMac-user. However, a pair of Keyboard Maestro macros, viz., `Open Bookmarks.md in FluxMarkdown` and `Edit Bookmarks.md in BBEdit` *do* rely on this explicit filename.
+[^LINKLER_DIRECTORY]: This is the directory in which Linkler.app looks for `0_Linkler_list_of_subscriptions.jsonl`, which defines the Linkler bookmark collections to which the user subscribes. This directly is managed by Linkler.app. In the simplest case, the user would never look here. However, as with Project GenoMac, the user’s bookmarks can be preconfigured by populating `0_Linkler_list_of_subscriptions.jsonl` here. (`⚡️ Quick Links.md` also resides here, as is fully managed by Linkler.app.) Any user-created and/or user-specific bookmark collections will also reside here.
 
 [^FINDER_SIDEBAR_FAVORITES]: This JSON lines file is optional. When it exists, it contains (name, path) pairs of items to install in the user’s Finder’s sidebar Favorites. When at least one pair exists, all existing Favorites are removed and replaced with the items specified in this file. NOTE: macOS appears to ignore the `name` component and instead conditionally uses the item’s actual filename from its path.
 
