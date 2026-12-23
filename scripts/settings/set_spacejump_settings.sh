@@ -23,7 +23,7 @@ function conditionally_configure_spacejump() {
 
   run_if_user_has_not_done "$PERM_SPACE_NAMES_HAVE_BEEN_RECORDED_BY_SPACEJUMP" \
     specify_Space_names_in_SpaceJump \
-    "Skipping specifying Space names in SpaceJump because this has been done before
+    "Skipping specifying Space names in SpaceJump because this has been done before"
 
   report_end_phase_standard
 }
