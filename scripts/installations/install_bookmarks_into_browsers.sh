@@ -1,5 +1,7 @@
 #!/usr/bin/env zsh
 
+# All of these function are DEPRECATED and replaced by Linkler
+
 function conditionally_install_bookmarks_into_browsers() {
   # Conditionally interactively restore user-specific bookmarks into browsers.
 
@@ -20,7 +22,7 @@ function conditionally_install_bookmarks_into_browsers() {
   else
     report "Skipping restoring bookmarks into Chrome, because this has been done in the past"
   fi
-  
+
   report_end_phase_standard
 }
 
@@ -34,7 +36,7 @@ function install_bookmarks_into_Helium() {
   # Files with certain extensions (.md, .txt, .html, .json, .zip) are ignored to allow
   # HELIUM_USER_SPECIFIC_BOOKMARKS_TO_RESTORE_DIRECTORY to contain annotation files (e.g., README.md)
   # or accessory bookmark files that would conveniently be stored nearby.
-  
+
   report_start_phase_standard
 
   install_bookmarks_into_Chromium_browser \
@@ -57,7 +59,7 @@ function install_bookmarks_into_Chrome() {
   # Files with certain extensions (.md, .txt, .html, .json, .zip), hidden files, and directories are
   # ignored to allow CHROME_USER_SPECIFIC_BOOKMARKS_TO_RESTORE_DIRECTORY to contain annotation files
   # (e.g., README.md) or accessory bookmark files that would conveniently be stored nearby.
-  
+
   report_start_phase_standard
 
   install_bookmarks_into_Chromium_browser \
@@ -130,7 +132,7 @@ function install_bookmarks_into_Chromium_browser() {
   #   "$HELIUM_DEFAULT_PROFILE_DIRECTORY" \
   #   "$BUNDLE_ID_HELIUM" \
   #   "$PERM_HELIUM_BOOKMARKS_HAVE_BEEN_INSTALLED"
-  
+
   report_start_phase_standard
 
   local backup_copy_path
@@ -207,7 +209,7 @@ function install_bookmarks_into_Chromium_browser() {
 
   # Update state to reflect nontrivial completion
   set_genomac_user_state "$state_to_update"
-  
+
   report_end_phase_standard
 }
 
@@ -221,8 +223,8 @@ function install_bookmarks_into_browsers() {
 
   report_action_taken "Installing bookmarks into Chrome"
   install_bookmarks_into_Chrome
-  
+
   interactive_restore_bookmarks_into_Waterfox
-  
+
   report_end_phase_standard
 }
