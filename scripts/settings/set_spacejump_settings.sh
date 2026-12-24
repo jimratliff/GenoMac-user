@@ -176,6 +176,8 @@ function get_spaceid_name_mapping() {
 
     space_name="$(get_space_name_for_space_number "$space_number")"
 
+    report "Space name for Space number $space_number: $space_name"
+
     # Add (spacejump_spaceid, space_name) pair to mapping
     spaceid_name_mapping_json="$(
       jq \
