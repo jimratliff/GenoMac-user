@@ -80,8 +80,9 @@ refresh-finder-sidebar:
 refresh-dock:
 	zsh scripts/utilities/re_deploy_Dock_persistent_apps.sh
 
-refresh-bookmarks:
-	zsh scripts/utilities/re_deploy_bookmarks_into_multiple_browsers.sh
+# DEPRECATED because I now use Linkler for bookmarks
+# refresh-bookmarks:
+# 	zsh scripts/utilities/re_deploy_bookmarks_into_multiple_browsers.sh
 
 ############### Logging utilities
 
