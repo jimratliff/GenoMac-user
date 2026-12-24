@@ -206,7 +206,7 @@ function get_space_name_for_space_number() {
   #   given Space number.
   # - Otherwise, give Space a generic name based on the given Space number
 
-  report_start_phase_standard
+  report_start_phase "Entering get_space_name_for_space_number : $1 "
   local space_number="${1:?MISSING space_number}"
 
   local space_name
@@ -219,9 +219,11 @@ function get_space_name_for_space_number() {
     space_name="Space ${space_number}"
   fi
 
+  report "Returning Space name for Space number: ${space_number}: ${space_name}"
+
   print -r -- "$space_name"
 
-  report_end_phase_standard
+  report_end_phase "Leaving get_space_name_for_space_number : $1 "
 }
 
 function get_spacejump_spaceid_for_space_number() {
@@ -233,9 +235,9 @@ function get_spacejump_spaceid_for_space_number() {
   # Other Spaces are identified as:
   #   uuid:SOME-UUID
 
-  report_start_phase_standard
-
   local -i space_number="${1:?missing space number}"
+  report_start_phase "Entering get_spacejump_spaceid_for_space_number : $1 "
+
   validate_number_of_mission_control_space "$space_number"
 
   local space_uuid
@@ -267,9 +269,10 @@ function get_spacejump_spaceid_for_space_number() {
     spaceid="uuid:${space_uuid}"
   fi
 
+  report "SpaceJump UUID for Space ${space_number}: ${spaceid}"
   print -r -- "$spaceid"
 
-  report_end_phase_standard
+  report_end_phase "Leaving get_spacejump_spaceid_for_space_number : $1 "
 }
 
 function get_space_name_from_wallpaper_container_path() {
@@ -306,6 +309,8 @@ function get_space_name_from_wallpaper_container_path() {
 
   # Replace embedded underscores with a space
   name_of_space="${name_of_space//_/ }"
+
+  report "Name of Space decoded from wallpaper container path: ${name_of_space}"
 
   print -r -- "$name_of_space"
 

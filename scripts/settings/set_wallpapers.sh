@@ -216,8 +216,9 @@ function get_wallpaper_container_path_for_space_number() {
 
 function validate_number_of_mission_control_space() {
   # Fatally errors if supplied number is not a valid number for a Mission Control Space.
-  report_start_phase_standard
+
   local space_number="${1:?missing number of Mission Control Space}"
+  report_start_phase "Entering validate_number_of_mission_control_space: ${space_number}"
 
   if (( space_number < 1 ||
         space_number > MAXIMUM_NUMBER_OF_MISSION_CONTROL_SPACES )); then
@@ -225,7 +226,7 @@ function validate_number_of_mission_control_space() {
     return 1
   fi
 
-  report_end_phase_standard
+  report_end_phase "Leaving validate_number_of_mission_control_space: ${space_number}"
 }
 
 function set_all_displays_of_current_mission_control_space_to_image_at_path() {
