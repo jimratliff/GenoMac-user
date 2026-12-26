@@ -151,11 +151,11 @@ clear-session-states:
 ssh-agent-verify:
 	zsh scripts/utilities/verify_ssh_agent_setup.sh
 
-############### Defaults Detective
+############### Detective
 
-[group('Defaults Detective')]
-defaults-detective:
-	zsh scripts/utilities/defaults_detective.sh
+[group('Detective')]
+detective-defaults:
+	zsh scripts/utilities/detective_defaults.sh
 
 ############### HIARCS_Chess_Explorer_pro
 
