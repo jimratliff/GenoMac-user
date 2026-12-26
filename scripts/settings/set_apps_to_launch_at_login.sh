@@ -62,8 +62,6 @@ GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
 
 GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
 
-# GENOMAC_LOGIN_APPS[bookmarkbar]="bundle:${BUNDLE_ID_BOOKMARKBAR}"
-
 GENOMAC_LOGIN_APPS[linkler]="bundle:${BUNDLE_ID_LINKLER}"
 
 # Keyboard Maestro uses a path-based launch because it is a nested app bundle; bundle-id unreliable at login
@@ -74,7 +72,6 @@ if test_genomac_user_state "$SESH_PROTON_DRIVE_USER_WANTS_IT"; then
   # Therefore I’m adding it as a launch agent.
   # GENOMAC_LOGIN_APPS[protondrive]="bundle:${BUNDLE_ID_PROTON_DRIVE}"
 fi
-
 
 function conditionally_set_apps_to_launch_at_login() {
   report_start_phase_standard
