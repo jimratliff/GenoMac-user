@@ -157,6 +157,11 @@ ssh-agent-verify:
 detective-defaults:
 	zsh scripts/utilities/detective_defaults.sh
 
+[group('Detective')]
+[positional-arguments]
+detective-prefs:
+	zsh scripts/utilities/detective-prefs.sh "$1"
+
 ############### HIARCS_Chess_Explorer_pro
 
 [group('HIARCS Chess Explorer Pro')]
