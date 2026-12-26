@@ -57,7 +57,7 @@ typeset -g -A GENOMAC_LOGIN_APPS=(
   [alan]="bundle:${BUNDLE_ID_ALAN_APP}"
 )
 
-# Alfred no longer appears to turn on its launch-on-login state
+# Alfred no longer appears to turn on its launch-on-login state, thus it is included here.
 GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
 
 GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
