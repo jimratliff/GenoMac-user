@@ -70,7 +70,7 @@ GENOMAC_LOGIN_APPS[keyboard-maestro-engine]="path:/Applications/Keyboard Maestro
 if test_genomac_user_state "$SESH_PROTON_DRIVE_USER_WANTS_IT"; then
   # Proton Drive is giving errors when trying to implement a request to set the launch-on-login switch.
   # Therefore I’m adding it as a launch agent.
-  # GENOMAC_LOGIN_APPS[protondrive]="bundle:${BUNDLE_ID_PROTON_DRIVE}"
+  GENOMAC_LOGIN_APPS[protondrive]="bundle:${BUNDLE_ID_PROTON_DRIVE}"
 fi
 
 function conditionally_set_apps_to_launch_at_login() {
