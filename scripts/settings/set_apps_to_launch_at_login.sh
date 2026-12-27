@@ -53,33 +53,34 @@ set -euo pipefail
 # The "bundle"/"path" value determines how the app is launched.
 #
 
-typeset -g -A GENOMAC_LOGIN_APPS=(
-  [alan]="bundle:${BUNDLE_ID_ALAN_APP}"
-)
+function populate_genomac_login_apps() {
+  GENOMAC_LOGIN_APPS[alan]="bundle:${BUNDLE_ID_ALAN_APP}"
 
-# Alfred no longer appears to turn on its launch-on-login state, thus it is included here.
-GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
+  # Alfred no longer appears to turn on its launch-on-login state, thus it is included here.
+  GENOMAC_LOGIN_APPS[alfred]="bundle:${BUNDLE_ID_ALFRED}"
 
-GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
+  GENOMAC_LOGIN_APPS[bettertouchtool]="bundle:${BUNDLE_ID_BETTERTOUCHTOOL}"
 
-GENOMAC_LOGIN_APPS[linkler]="bundle:${BUNDLE_ID_LINKLER}"
+  GENOMAC_LOGIN_APPS[linkler]="bundle:${BUNDLE_ID_LINKLER}"
 
-# Keyboard Maestro uses a path-based launch because it is a nested app bundle; bundle-id unreliable at login
-GENOMAC_LOGIN_APPS[keyboard-maestro-engine]="path:/Applications/Keyboard Maestro.app/Contents/MacOS/Keyboard Maestro Engine.app"
+  # Keyboard Maestro uses a path-based launch because it is a nested app bundle; bundle-id unreliable at login
+  GENOMAC_LOGIN_APPS[keyboard-maestro-engine]="path:/Applications/Keyboard Maestro.app/Contents/MacOS/Keyboard Maestro Engine.app"
 
-if test_genomac_user_state "$SESH_PROTON_DRIVE_USER_WANTS_IT"; then
-  # Proton Drive is giving errors when trying to implement a request to set the launch-on-login switch.
-  # Therefore I’m adding it as a launch agent.
-  report_adjust_setting "Adding Proton Drive to list of apps to launch on login."
-  GENOMAC_LOGIN_APPS[protondrive]="bundle:${BUNDLE_ID_PROTON_DRIVE}"
-else
-	report "Skipping adding Proton Drive to list of apps to launch on login, because user doesn’t want Proton Drive."
-fi
+  if test_genomac_user_state "$SESH_PROTON_DRIVE_USER_WANTS_IT"; then
+    # Proton Drive is giving errors when trying to implement a request to set the launch-on-login switch.
+    # Therefore I’m adding it as a launch agent.
+    report_adjust_setting "Adding Proton Drive to list of apps to launch on login."
+    GENOMAC_LOGIN_APPS[protondrive]="bundle:${BUNDLE_ID_PROTON_DRIVE}"
+  else
+    report "Skipping adding Proton Drive to list of apps to launch on login, because user doesn’t want Proton Drive."
+  fi
 
-report "Here is the final set of key,value pairs in GENOMAC_LOGIN_APPS:"
-for app in "${(@ok)GENOMAC_LOGIN_APPS}"; do
-  report "  [$app] = ${GENOMAC_LOGIN_APPS[$app]}"
-done
+  local app
+  report "Here is the final set of key,value pairs in GENOMAC_LOGIN_APPS:"
+  for app in "${(@ok)GENOMAC_LOGIN_APPS}"; do
+    report "  [$app] = ${GENOMAC_LOGIN_APPS[$app]}"
+  done
+}
 
 function conditionally_set_apps_to_launch_at_login() {
   report_start_phase_standard
@@ -96,13 +97,16 @@ function set_apps_to_launch_at_login() {
   # Dispatcher: installs all declared login agents (and prunes removed ones).
   # Expects:
   #   - GENOMAC_NAMESPACE
-  #   - GENOMAC_LOGIN_APPS (assoc array): [name]="bundle:<bundle_id>" or [name]="path:<app_path>"
   #   - install_loginagent_file_if_changed <tmp_plist> <dst_plist>
   #   - print_loginagents_dir
   #   - prune_login_agents
 
   report_start_phase_standard
   report_action_taken "Set apps that should launch at login."
+
+  # Zsh's dynamic scope lets the population and pruning helpers share this array.
+  local -A GENOMAC_LOGIN_APPS=()
+  populate_genomac_login_apps
 
   : "${GENOMAC_LOGIN_APPS:?GENOMAC_LOGIN_APPS must be set (assoc array)}"
 
