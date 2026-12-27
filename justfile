@@ -160,7 +160,7 @@ detective-defaults:
 [group('Detective')]
 [positional-arguments]
 detective-prefs directory:
-	zsh scripts/utilities/detective-prefs.sh "$1"
+	zsh scripts/utilities/detective_prefs.sh "$1"
 
 ############### HIARCS_Chess_Explorer_pro
 
