@@ -23,13 +23,9 @@ set -euo pipefail
 : "${GENOMAC_NAMESPACE:?❌ GENOMAC_NAMESPACE must be set (e.g., com.virtualperfection.genomac)}"
 
 ###############################################################################
-# CONFIGURE THE LIST OF APPS TO LAUNCH AT LOGIN HERE!
+# CONFIGURE THE LIST OF APPS TO LAUNCH AT LOGIN IN populate_genomac_login_apps()
 #
 # Notes:
-# - Sync.com is appropriate for only some users and is not present here.
-#   Use of the Sync app requires some manual intervention by the user in any case, during
-#   which it’s likely that this app will be manually specified to launch at login.
-#
 # - The following apps *do* launch at user login, but aren’t handled here because they
 # 	have their own login helper:
 # 	- Dropbox:      "bundle:com.getdropbox.dropbox"
