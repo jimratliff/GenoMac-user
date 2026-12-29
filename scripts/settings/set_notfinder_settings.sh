@@ -80,7 +80,7 @@ function conditionally_set_user_notfinder_sidebar_favorites() {
   fi
 
   run_if_user_has_not_done \
-    "$PERM_NOTFINDER_SIDEBAR_HAS_BEEN_ARRANGED";
+    "$PERM_NOTFINDER_SIDEBAR_HAS_BEEN_ARRANGED" \
     create_NotFinder_bookmarks_from_Finder_sidebar_Favorites \
     report_to_log "Skipping setting NotFinder sidebar Favorites, because this was done in the past."
 
