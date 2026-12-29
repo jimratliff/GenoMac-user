@@ -29,7 +29,6 @@ function perform_basic_third_party_app_settings() {
   # BBEdit
   set_bbedit_settings                  # scripts/settings/set_bbedit_settings.sh
 
-
   # Bookmark Bar
   # set_bookmarkbar_settings             # scripts/settings/set_bookmarkbar_settings.sh
 
@@ -47,6 +46,9 @@ function perform_basic_third_party_app_settings() {
 
   # iTerm2
   set_iterm_settings                   # scripts/settings/set_iterm_settings.sh
+
+  # NotFinder
+  set_notfinder_settings							 # scripts/settings/set_notfinder_settings.sh
 
   # OmniOutliner
   set_omnioutliner_settings            # scripts/settings/set_omnioutliner_settings.sh

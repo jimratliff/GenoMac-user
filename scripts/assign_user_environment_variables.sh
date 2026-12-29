@@ -39,6 +39,9 @@ ELMEDIA_CONFIG_FILES="${GMU_RESOURCES}/elmedia_video_player"
 # Specify the local directory that holds keybindings for Elmedia Video Player
 ELMEDIA_KEYBINDINGS="${ELMEDIA_CONFIG_FILES}/keyBindings.plist"
 
+# Specify the local directory that holds config files for NotFinder
+NOTFINDER_RESOURCE_DIRECTORY="${GMU_RESOURCES}/NotFinder"
+
 # Specify the local directory that holds files intended to be copied elsewhere
 # ~/.genomac-user/resources/files_to_be_copied_elsewhere
 GMU_FILES_TO_COPY_ELSEWHERE="${GMU_RESOURCES}/files_to_be_copied_elsewhere"
@@ -150,6 +153,8 @@ WITCH_PATH_TO_USER_PREFPANE="${USER_PREFPANE_DIRECTORY}/${WITCH_PREFPANE_NAME}"
 
 CHROME_DEFAULT_PROFILE_DIRECTORY="$HOME/Library/Application Support/Google/Chrome/Default"
 HELIUM_DEFAULT_PROFILE_DIRECTORY="$HOME/Library/Application Support/net.imput.helium/Default"
+
+NOTFINDER_PREFS_DIRECTORY="$HOME/Library/Application Support/NotFinder"
 
 ### Locations within $HOME/Documents
 

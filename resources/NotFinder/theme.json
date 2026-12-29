@@ -1,0 +1,46 @@
+{
+  "name": "Custom",
+  "palette": {
+    "background": "#e6f0fa",
+    "sidebar": "#e9e5f1",
+    "surface": "#ddd9e4",
+    "hover": "#e4e1ec",
+    "selected": "#cecbd5",
+    "border": "#d8d4df",
+    "strong_border": "#c4c1cb",
+    "text": "#151515",
+    "muted_text": "#786b8c",
+    "dim_text": "#9c92aa",
+    "accent": "#8b5cf6"
+  },
+  "row_selected": null,
+  "row_selected_text": null,
+  "row_colors": {
+    "light": {
+      "plain": null,
+      "alternate": null
+    },
+    "dark": {
+      "plain": null,
+      "alternate": null
+    }
+  },
+  "menu": {
+    "background": "#ddd9e4",
+    "text": "#151515",
+    "opacity": 100,
+    "font_size": 14,
+    "custom": false
+  },
+  "app_icon": {
+    "mode": "default",
+    "color": null,
+    "image": null
+  },
+  "icon_pack": null,
+  "match_appearance": {
+    "enabled": true,
+    "light": "Lavender",
+    "dark": "Sunset"
+  }
+}
