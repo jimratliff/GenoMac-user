@@ -7,7 +7,7 @@ function conditionally_bootstrap_finder_sidebar_favorites_for_barebones_user() {
     "$PERM_FINDER_SIDEBAR_HAS_BEEN_ARRANGED_FOR_BAREBONES_USER" \
     bootstrap_user_finder_sidebar_favorites_for_barebones_user \
     "Skipping setting Finder sidebar Favorites items for barebones user, because this was done in the past."
-  
+
   report_end_phase_standard
 }
 
@@ -15,13 +15,13 @@ function conditionally_set_user_finder_sidebar_favorites() {
   report_start_phase_standard
 
   if test_genomac_user_state "$PERM_FINDER_SIDEBAR_HAS_BEEN_ARRANGED_FOR_NONBAREBONES_USER"; then
-    report_to_log "Skipping setting Finder sidebar Favorites items, because this was done in the past."
-	report_end_phase_standard
-	return 0
+    report_to_log "Skipping setting Finder sidebar Favorites, because this was done in the past."
+    report_end_phase_standard
+    return 0
   fi
 
   local file_to_read="$USER_SPECIFIC_FINDER_SIDEBAR_FAVORITES_FILE"
-  
+
   # Looks for user-specific sidebar specifications; otherwise, fall back to defaults for barebones users.
   local REPLY
   check_file_exists_and_is_readable "$file_to_read"
@@ -31,7 +31,7 @@ function conditionally_set_user_finder_sidebar_favorites() {
     report_end_phase_standard
     return 0
   fi
-  
+
   report "The next step is to set your custom Finder sidebar Favorites,${NEWLINE}which may require that certain cloud-storage folders have finished syncing."
   report "You have the choice to (a) go ahead now with setting Finder sidebar Favorites (if that syncing is complete)${NEWLINE} or (b) defer until later."
 
@@ -40,17 +40,17 @@ function conditionally_set_user_finder_sidebar_favorites() {
   keep_going_or_punt="$(get_value_from_numbered_choices \
     "Choose whether to (a) go ahead now with setting Finder sidebar Favorites or (b) defer until later:" \
     "go ahead now" "continue" \
-    "defer until later" "punt" 
+    "defer until later" "punt"
     )"
-    
+
   if [[ "$keep_going_or_punt" == "punt" ]]; then
     report_warning "Deferring setting Finder sidebar Favorites until a later session."
 	  set_user_state_to_record_that_a_task_has_been_deferred
   elif [[ "$keep_going_or_punt" == "continue" ]]; then
     set_user_finder_sidebar_favorites
-    set_genomac_user_state "$PERM_FINDER_SIDEBAR_HAS_BEEN_ARRANGED_FOR_NONBAREBONES_USER" 
+    set_genomac_user_state "$PERM_FINDER_SIDEBAR_HAS_BEEN_ARRANGED_FOR_NONBAREBONES_USER"
   fi
-  
+
   report_end_phase_standard
 }
 
@@ -60,7 +60,7 @@ function bootstrap_user_finder_sidebar_favorites_for_barebones_user() {
 
   report_action_taken "Setting default Finder sidebar Favorites for barebones user."
   indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples "${FINDER_SIDEBAR_FAVORITES_BAREBONES[@]}"
-  
+
   report_end_phase_standard
 }
 
@@ -87,9 +87,9 @@ function set_user_finder_sidebar_favorites() {
 
   get_array_from_json_lines_file "$file_to_read" 								# GenoMac-shared/scripts/helpers-json.sh
   tuples=("${reply[@]}")
-  
+
   indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples "${tuples[@]}"
-  
+
   report_end_phase_standard
 }
 
@@ -103,7 +103,7 @@ function indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples() {
   #
   # To work around this, we first create a Finder alias file (in FINDER_SIDEBAR_ALIASES_FOLDER) pointing
   # to the desired filesystem-path but whose filename is the specified nickname.
-  # Then we add that alias as the Finder’s sidebar Favorite, achieving indirectly (i.e., 
+  # Then we add that alias as the Finder’s sidebar Favorite, achieving indirectly (i.e.,
   # via an intermediate alias) the desired nickname to be displayed in Finder’s sidebar.
   #
   # Usage:
@@ -121,18 +121,18 @@ function indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples() {
   report_start_phase_standard
 
   local -a supplied_tuples=("$@")
-  
+
   local index
   local nickname
   local file_url_for_Finder_alias_file
   local original_filesystem_path
   local path_for_Finder_alias_file
   local tuple
-  
+
   local -a file_urls_for_Finder_alias_file=()
   local -a nicknames=()
   local -a original_filesystem_paths=()
-  
+
   local -A nicknames_previously_seen=()
 
   # An empty supplied array leaves the existing Favorites unchanged.
@@ -146,7 +146,7 @@ function indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples() {
   for tuple in "${supplied_tuples[@]}"; do
 
     parse_and_validate_json_2_tuple_of_nonempty_strings "$tuple"
-    
+
     nickname="${reply[1]}"
     validate_string_as_a_filename "$nickname"
     if [[ -n "${nicknames_previously_seen[$nickname]-}" ]]; then
@@ -155,7 +155,7 @@ function indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples() {
     fi
     nicknames_previously_seen[$nickname]=1
     nicknames+=("$nickname")
-    
+
     original_filesystem_path="${reply[2]}"
     original_filesystem_path="$(expand_user_home_in_filesystem_path "$original_filesystem_path")"
     if [[ ! -e "$original_filesystem_path" ]]; then
@@ -163,24 +163,24 @@ function indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples() {
       return 1
     fi
     original_filesystem_paths+=("$original_filesystem_path")
-	
+
   done
 
 	# Create Finder alias files in FINDER_SIDEBAR_ALIASES_FOLDER (a) pointing to original_filesystem_path
 	# and (b) named with desired nickname
-	
+
 	mkdir -p "$FINDER_SIDEBAR_ALIASES_FOLDER"
-  
+
   report_action_taken_to_log "Removing existing Finder alias files from Finder sidebar Favorites alias directory."
   remove_Finder_alias_files_from_directory "$FINDER_SIDEBAR_ALIASES_FOLDER"
-  
+
   for (( index = 1; index <= ${#nicknames[@]}; ++index )); do
-  
+
     nickname="${nicknames[$index]}"
     original_filesystem_path="${original_filesystem_paths[$index]}"
-    
+
     path_for_Finder_alias_file="${FINDER_SIDEBAR_ALIASES_FOLDER}/${nickname}"
-    
+
     create_Finder_alias_file \
       --path_of_original "$original_filesystem_path" \
       --path_of_alias_file "$path_for_Finder_alias_file"
@@ -188,12 +188,12 @@ function indirectly_set_user_finder_sidebar_favorites_from_array_of_2_tuples() {
     # Convert path to `file:` URL
     file_url_for_Finder_alias_file="$(convert_filesystem_path_to_file_url "$path_for_Finder_alias_file")"
     file_urls_for_Finder_alias_file+=("$file_url_for_Finder_alias_file")
-    
+
   done
 
   report_action_taken_to_log "Removing all existing Finder sidebar Favorites."
   finder_sidebar_favorites_remove_all
-  
+
   # Add Favorites to Finder’s sidebar
   for (( index = 1; index <= ${#nicknames[@]}; ++index )); do
     nickname="${nicknames[$index]}"
@@ -223,12 +223,12 @@ function finder_sidebar_favorites_add_name_and_file_url() {
   #       desired item name, and add the alias to the sidebar (rather than adding the
   #       ultimate item to the sidebar).
   report_start_phase_standard
-  
+
   local name_of_favorite="${1:?MISSING name}"
   local file_url="${2:?MISSING fileurl}"
-  
+
   report_to_log "Appending Finder sidebar Favorite: $name_of_favorite : “${file_url}”"
   mysides add -- "$name_of_favorite" "$file_url"
-  
+
   report_end_phase_standard
 }
