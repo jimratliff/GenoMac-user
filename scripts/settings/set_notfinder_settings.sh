@@ -55,3 +55,65 @@ function set_notfinder_settings() {
   report_end_phase_standard
 
 }
+
+function conditionally_set_user_notfinder_sidebar_favorites() {
+  # Conditionally sets NotFinder’s sidebar Favorites (from Finder’s sidebar Favorites).
+  report_start_phase_standard
+
+  # If regular Finder’s sidebar Favorites haven’t been set, we’ll defer setting NotFinder’s because
+  # this may be because the user is waiting until certain cloud-storage folders have synced or
+  if ! test_genomac_user_state "$PERM_FINDER_SIDEBAR_HAS_BEEN_ARRANGED_FOR_NONBAREBONES_USER"; then
+    report_to_log "Skipping setting NotFinder sidebar Favorites, because this hasn’t been done for regular Finder."
+    report_end_phase_standard
+    return 0
+  fi
+
+  run_if_user_has_not_done \
+    "$PERM_NOTFINDER_SIDEBAR_HAS_BEEN_ARRANGED";
+    create_NotFinder_bookmarks_from_Finder_sidebar_Favorites \
+    report_to_log "Skipping setting NotFinder sidebar Favorites, because this was done in the past."
+
+  report_end_phase_standard
+}
+
+function create_NotFinder_bookmarks_from_Finder_sidebar_Favorites() {
+  # Create bookmarks.json for NotFinder from user’s finder_sidebar_favorites_name_path_pairs.jsonl
+  report_start_phase_standard
+
+  local file_to_read="$USER_SPECIFIC_FINDER_SIDEBAR_FAVORITES_FILE"
+
+  # Requires existence of user-specific sidebar specifications
+  # Note: This is in contrast to how regular Finder handles this: If not user-specific Favorites are provided,
+  #       a default set is used. For now, while my usage of NotFinder is still TBD, this seems too fussy.
+  #       If I later want to conform NotFinder’s appropach to Finders, I should unify the code in this respect.
+  local REPLY
+  check_file_exists_and_is_readable "$file_to_read"
+  if (( REPLY == 0 )); then
+    report_action_taken "Skipping setting NotFinder sidebar Favorites, because no user-specific specification file was found at “${file_to_read}”."
+    report_end_phase_standard
+    return 0
+  fi
+
+  report_action_taken "Creating NotFinder bookmarks at “${destination}”."
+
+  local destination="${NOTFINDER_PREFS_DIRECTORY}/bookmarks.json"
+  local temporary_file
+  mkdir -p "$NOTFINDER_PREFS_DIRECTORY"
+  temporary_file=$(mktemp "${destination}.XXXXXX")
+
+  # Convert Finder’s [nickname, path] pairs, then publish the complete file at once.
+  if ! jq -Rn '
+      {paths: [
+        inputs
+        | select(test("^[[:space:]]*(#|$)") | not)
+        | fromjson
+        | {path: .[1], name: .[0]}
+      ]}
+    ' < "$file_to_read" > "$temporary_file" ||
+      ! mv -f "$temporary_file" "$destination"; then
+    rm -f "$temporary_file"
+    return 1
+  fi
+
+  report_end_phase_standard
+}
