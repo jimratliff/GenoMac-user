@@ -3,6 +3,13 @@
 function set_notfinder_settings() {
   # Set NotFinder settings that are enforced every time Hypervisor runs.
 
+  # Quit NotFinder if running, and relaunch at end if it had been running
+  local NotFinder_is_running=false
+  if app_is_running "$BUNDLE_ID_NOTFINDER"; then
+    NotFinder_is_running=true
+  fi
+  quit_app_by_bundle_id_if_running "$BUNDLE_ID_NOTFINDER"
+
   report_start_phase_standard
   report_action_taken "Adjust settings for NotFinder"
 
@@ -51,6 +58,10 @@ function set_notfinder_settings() {
     --source "${NOTFINDER_RESOURCE_DIRECTORY}/theme.json" \
     --destination "${NOTFINDER_PREFS_DIRECTORY}/theme.json" \
     --validate-json
+
+  if [[ $NotFinder_is_running == true ]]; then
+    launch_app_by_bundle_id_in_background_hidden "$BUNDLE_ID_NOTFINDER"
+  fi
 
   report_end_phase_standard
 
