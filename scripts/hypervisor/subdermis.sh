@@ -183,7 +183,7 @@ function subdermis() {
     # conditionally_install_reference_copy_bookmarkbar_bookmarks # scripts/settings/set_bookmarkbar_settings.sh
 
     # Linkler bookmarks are stored in Dropbox
-    conditionally_set_linkler_settings
+    conditionally_set_linkler_settings									# scripts/settings/set_linkler_settings.sh"
 
     # Create aliases in the Dock to the user’s chosen directories/files stored in designated directory
     conditionally_create_user_specified_Finder_alias_files_in_Dock_folder       # scripts/settings/alias_objects_to_Dock.sh
