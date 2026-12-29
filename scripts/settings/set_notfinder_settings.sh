@@ -105,9 +105,10 @@ function create_NotFinder_bookmarks_from_Finder_sidebar_Favorites() {
     return 0
   fi
 
+  local destination="${NOTFINDER_PREFS_DIRECTORY}/bookmarks.json"
+
   report_action_taken "Creating NotFinder bookmarks at “${destination}”."
 
-  local destination="${NOTFINDER_PREFS_DIRECTORY}/bookmarks.json"
   local temporary_file
   mkdir -p "$NOTFINDER_PREFS_DIRECTORY"
   temporary_file=$(mktemp "${destination}.XXXXXX")
