@@ -60,6 +60,7 @@ function hypervisor() {
   migrate_user_states "MIGRATION_ID_2026_11_15_1947" --delete "$PERM_DEFAULT_BROWSER_HAS_BEEN_SET"
   migrate_user_states "MIGRATION_ID_2026_12_21_1228" --delete "$PERM_DOCK_BASE_PERSISTENT_APPS_HAVE_BEEN_SPECIFIED"
   migrate_user_states "MIGRATION_ID_2026_12_21_1230" --delete "$PERM_WALLPAPERS_HAVE_BEEN_SET"
+  migrate_user_states "MIGRATION_ID_2026_12_29_2054" --delete "$PERM_ALFRED_HAS_BEEN_CONFIGURED"
 
   # Following migration is in response to SpaceJump appearing to be unlicensed after update from macOS 27.0.1 to 27.2
   migrate_user_states "MIGRATION_ID_2026_12_21_1712" --delete "$PERM_SPACEJUMP_LICENSE_HAS_BEEN_ACTIVATED"
